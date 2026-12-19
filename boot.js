@@ -7,6 +7,7 @@
   var LIBS = (document.currentScript.getAttribute('data-libs') || '').split(',').filter(Boolean);
   var HISTFILE = 'historie.json', DATAFILE = 'maestro-data.json';
   var DIR = null, loading = true, timer = null, lastSaved = '';
+  window.MAESTRO_DIR = function () { return DIR; };
 
   /* události „load“ přidané až po spuštění programu se spustí hned */
   var _ael = window.addEventListener.bind(window);

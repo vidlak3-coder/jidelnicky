@@ -94,7 +94,7 @@ button.pri2{background:var(--acc)!important;color:#fff!important;border-color:va
    <b>Název:</b><input id="varName" type="text" style="width:210px">
    <button id="bGen" class="pri2">🎲 Vygenerovat</button></div>
    <div class="row2"><button id="bUndo" title="Zpět (Ctrl+Z)">↶ Zpět</button><button id="bRedo" title="Znovu (Ctrl+Y)">↷ Znovu</button><button id="bRules">⚙ Poměr masa</button>
-    <span style="flex:1"></span><button id="bFinal">★ Označit jako finální</button><button id="bSave">💾 Uložit do složky</button><button id="bSaveDir" title="Změnit složku, do které se ukládá">📁 Složka…</button><button id="bWord">📄 Word</button><button id="bPrint" class="pri2">🖨️ Tisk</button><button id="bDel" title="Smazat tuto variantu">🗑 Smazat</button></div>
+    <span style="flex:1"></span><button id="bFinal">★ Označit jako finální</button><button id="bSave" title="Uložit do složky s daty (Ctrl+S)">💾 Uložit (Ctrl+S)</button><button id="bVers" title="Posledních 10 uložených verzí tohoto měsíce">🕘 Uložené verze</button><button id="bSaveDir" title="Změnit složku, do které se ukládá">📁 Složka…</button><button id="bWord">📄 Word</button><button id="bPrint" class="pri2">🖨️ Tisk</button><button id="bDel" title="Smazat tuto variantu">🗑 Smazat</button></div>
    <div id="varInfo" class="mu"></div></div>
   <div class="two"><div><div id="note"></div><div id="days"></div></div>
    <div class="pvcol"><div class="row2"><b>Náhled (A4 jako papír)</b></div><div id="nPv" class="pv"><div id="nPvIn" class="pvin"></div></div></div></div>
@@ -821,7 +821,42 @@ async function saveVariantToFolder(){if(!cur)return;persist();const v=store[cur.
    if(confirm('Jídelníček je uložen: '+h1.name+'\n\nUložit ještě Word (.docx) do stejné složky?')){const wb=saveDocx(true);if(wb)await saveOne(wb,base+'.docx','Word','application/vnd.openxmlformats-officedocument.wordprocessingml.document','.docx',h1)}
    return}catch(e){if(e&&e.name==='AbortError')return;alert('Uložení se nepodařilo ('+(e&&e.message)+'). Soubor se stáhne běžným způsobem.')}}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=base+'.json';a.click()}
-document.getElementById('bSave').onclick=()=>saveVariantToFolder();
+/* ===== ukládání do datové složky: data\jidelnicky\RRRR-MM\, vždy posledních 10 verzí měsíce ===== */
+const KEEP_VERS=10;
+function toastMsg(t,bad){let e=document.getElementById('toastM');if(!e){e=document.createElement('div');e.id='toastM';e.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9998;padding:9px 18px;border-radius:8px;font:14px system-ui,sans-serif;box-shadow:0 3px 14px rgba(0,0,0,.3);color:#fff';document.body.appendChild(e)}
+ e.style.background=bad?'#b00020':'#2e7d32';e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3500)}
+async function monthDir(ym,create){const d=window.MAESTRO_DIR&&window.MAESTRO_DIR();if(!d)return null;try{const r=await d.getDirectoryHandle('jidelnicky',{create:!!create});return await r.getDirectoryHandle(ym,{create:!!create})}catch(e){return null}}
+async function listVers(ym){const md=await monthDir(ym,false);if(!md)return[];const L=[];
+ for await(const [name,h] of md.entries()){if(h.kind!=='file'||!/\.json$/i.test(name))continue;try{const f=await h.getFile();L.push({name,t:f.lastModified,h})}catch(e){}}
+ L.sort((a,b)=>b.t-a.t);return L}
+async function saveToDataFolder(){
+ if(!cur){toastMsg('Nejdřív vygenerujte měsíc.',true);return}
+ if(!(window.MAESTRO_DIR&&window.MAESTRO_DIR())){return saveVariantToFolder()}
+ persist();const v=store[cur.ym].find(x=>x.id===cur.vid);if(!v)return;
+ try{const md=await monthDir(cur.ym,true);if(!md)throw new Error('složka není dostupná');
+  const n=new Date(),z=x=>String(x).padStart(2,'0'),stamp=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate())+'_'+z(n.getHours())+'-'+z(n.getMinutes())+'-'+z(n.getSeconds());
+  const base=(v.name||cur.ym).replace(/[\\/:*?"<>|]/g,'-'),fname=base+' ['+stamp+']'+(v.final?' FINAL':'')+'.json';
+  const fh=await md.getFileHandle(fname,{create:true}),w=await fh.createWritable();
+  await w.write(JSON.stringify({maestro:'jidelnicek',ym:cur.ym,name:v.name,final:v.final,saved:n.toISOString(),days:v.days},null,1));await w.close();
+  const L=await listVers(cur.ym);for(const o of L.slice(KEEP_VERS)){try{await md.removeEntry(o.name)}catch(e){}}
+  toastMsg('Uloženo do složky: '+cur.ym+' · '+Math.min(L.length,KEEP_VERS)+' z max. '+KEEP_VERS+' verzí')}
+ catch(e){toastMsg('Uložení se nepodařilo: '+(e&&e.message||e),true)}}
+document.getElementById('bSave').onclick=()=>saveToDataFolder();
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&String(e.key).toLowerCase()==='s'){const v1=document.getElementById('view1');if(v1&&v1.style.display!=='none'){e.preventDefault();saveToDataFolder()}}});
+document.getElementById('bVers').onclick=async()=>{
+ if(!cur){toastMsg('Nejdřív vygenerujte nebo otevřete měsíc.',true);return}
+ if(!(window.MAESTRO_DIR&&window.MAESTRO_DIR())){alert('Uložené verze fungují v online verzi programu (s datovou složkou).');return}
+ const ym=cur.ym,L=(await listVers(ym)).slice(0,KEEP_VERS);
+ const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center';
+ ov.innerHTML='<div style="background:#fff;border-radius:10px;padding:18px 20px;max-width:640px;width:94%;max-height:90vh;overflow:auto"><b style="font-size:16px">Uložené verze – '+esc(ym)+'</b><p class="mu" style="margin:6px 0 10px">Posledních '+KEEP_VERS+' uložených verzí tohoto měsíce. Načtením vznikne nová varianta v programu, nic se nepřepíše.</p><div id="vsL"></div><div style="margin-top:12px;text-align:right"><button id="vsX">Zavřít</button></div></div>';
+ document.body.appendChild(ov);const box=ov.querySelector('#vsL');
+ if(!L.length)box.innerHTML='<p class="mu">Zatím nic uloženo. Uložte tlačítkem 💾 nebo Ctrl+S.</p>';
+ L.forEach(o=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:10px;align-items:center;border-top:1px solid #eee;padding:6px 0';
+  r.innerHTML='<span style="flex:1">'+esc(o.name.replace(/\.json$/i,''))+'<br><span class="mu">'+new Date(o.t).toLocaleString('cs-CZ')+'</span></span><button>Načíst</button>';
+  r.querySelector('button').onclick=async()=>{try{const j=JSON.parse(await(await o.h.getFile()).text());if(!j||!Array.isArray(j.days))throw new Error('neplatný soubor');
+   const L2=store[ym]=store[ym]||[];const id=newVid();L2.push({id,name:(j.name||ym)+' (z '+new Date(o.t).toLocaleString('cs-CZ')+')',final:false,ts:Date.now(),days:j.days});saveStore();ov.remove();refreshVarUI();loadMonth(id);toastMsg('Verze načtena jako nová varianta')}catch(e){toastMsg('Načtení se nepodařilo: '+(e&&e.message||e),true)}};
+  box.appendChild(r)});
+ ov.querySelector('#vsX').onclick=()=>ov.remove();ov.addEventListener('click',e=>{if(e.target===ov)ov.remove()})};
 document.getElementById('bSaveDir').onclick=async()=>{if(!window.showDirectoryPicker){alert('Tento prohlížeč neumí výběr složky.');return}
  const dir=programDir();try{await navigator.clipboard.writeText(dir)}catch(e){}
  alert('Vyberte složku, ve které se má okno „Uložit“ vždy otevřít (např. složka s vašimi jídelníčky).'+(dir?'\n\nSložka programu: '+dir+'\n(cesta je zkopírovaná, v okně ji vložíte Ctrl+V do adresního řádku)':''));
