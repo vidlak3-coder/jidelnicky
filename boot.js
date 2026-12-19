@@ -126,7 +126,7 @@
     try { var fh = await DIR.getFileHandle(name); var f = await fh.getFile(); return JSON.parse(await f.text()); } catch (e) { return null; }
   }
   function loadScript(src) {
-    return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { ko(new Error('Nepodařilo se načíst ' + src)); }; document.head.appendChild(s); });
+    return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src + (src.indexOf('?') < 0 ? '?v=' + Date.now() : ''); s.onload = ok; s.onerror = function () { ko(new Error('Nepodařilo se načíst ' + src)); }; document.head.appendChild(s); });
   }
 
   async function start() {

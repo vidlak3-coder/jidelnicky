@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <title>Maestro – denní menu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -16,7 +16,7 @@ select,input[type=number]{padding:6px 8px;border:1px solid #ccc;border-radius:6p
 button{padding:7px 14px;border:0;border-radius:6px;background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
 button:hover{background:var(--acc2)}
 button.pri{background:#fff;color:var(--acc)}
-main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
+main{max-width:none;margin:0 auto;padding:14px 20px 60px}
 .tabs{display:flex;gap:4px;margin:10px 0}
 .tabs button{background:#e9e4e0;color:#555}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -68,7 +68,7 @@ main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
 </style>
 </head>
 <body>
-<header class="top"><h1><a class="home" href="denni-menu.html" title="Denní menu (hlavní stránka)">🍽️ Maestro – denní menu</a></h1><div class="nav"><a href="jidelnicky.html">Jídelníčky</a><a style="font-weight:700;border-bottom:2px solid #fff">Denní menu</a><a href="tisk-jidelnicku.html">Tisk jídelníčku</a></div></header>
+<header class="top"><h1><a class="home" href="denni-menu.html" title="Denní menu (hlavní stránka)">🍽️ Maestro – denní menu</a></h1><div class="nav"><a href="jidelnicky.html#jidelnicek">Jídelníček</a><a style="font-weight:700;border-bottom:2px solid #fff">Denní menu</a><a href="jidelnicky.html#jidla">Jídla a pravidla</a><a href="jidelnicky.html#data">Data a nastavení</a></div></header>
 <main><div id="view4">
   <div class="dmgrid"><div class="card"><b>Denní menu (dveře, stoly, Meníčka.cz)</b>
   <p>Vyberte den. Polévka a jídla A, B, C se načtou z jídelníčku, D, E a další doplňte ručně.</p>
@@ -167,7 +167,8 @@ function sugShow(inp,kind){sugInp=inp;if(!SUGIDX.dish)sugBuild();const q=kq(inp.
  const b=inp.getBoundingClientRect();sugEl.style.left=b.left+'px';sugEl.style.top=(b.bottom+2)+'px';sugEl.style.minWidth=Math.max(320,b.width)+'px';sugEl.style.display='block';sugIdx=-1}
 function sugMark(){[...sugEl.children].forEach((c,i)=>c.classList.toggle('on',i==sugIdx))}
 function sugPick(i){const x=sugItems[i];if(!x||!sugInp)return;const inp=sugInp;inp.value=x.r.n;inp.dataset.picked='1';inp.dispatchEvent(new Event('input',{bubbles:true}));
- if(inp.dataset.k=='n'){const row=inp.closest('.dmr');for(const [k,val] of [['g',x.r.g],['p',x.r.p]]){const f=row&&row.querySelector('input[data-k="'+k+'"]');if(f&&!f.value&&val){f.value=val;f.dispatchEvent(new Event('input',{bubbles:true}))}}}
+ if(inp.dataset.k=='n'){const row=inp.closest('.dmr');const pRaise=x.r.p&&/^\d+$/.test(String(x.r.p))&&(x.r.last||'')<'2027-01-01'&&dmDate.value>='2027-01-01'?String(+x.r.p+10):x.r.p; // od 1. 1. 2027 je cena o 10 Kč vyšší než v historii
+  for(const [k,val] of [['g',x.r.g],['p',pRaise]]){const f=row&&row.querySelector('input[data-k="'+k+'"]');if(f&&!f.value&&val){f.value=val;f.dispatchEvent(new Event('input',{bubbles:true}))}}}
  sugHide()}
 function sugTarget(t){return t&&t.tagName=='INPUT'&&(t.id=='dmS'?'soup':(t.dataset&&t.dataset.k=='n'?'dish':null))}
 document.addEventListener('input',e=>{const k=sugTarget(e.target);if(k&&e.isTrusted){e.target.dataset.picked='';sugShow(e.target,k)}});

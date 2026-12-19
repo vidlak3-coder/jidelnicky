@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <title>Maestro – jídelníčky</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -16,7 +16,7 @@ select,input[type=number]{padding:6px 8px;border:1px solid #ccc;border-radius:6p
 button{padding:7px 14px;border:0;border-radius:6px;background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
 button:hover{background:var(--acc2)}
 button.pri{background:#fff;color:var(--acc)}
-main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
+main{max-width:none;margin:0 auto;padding:14px 20px 60px}
 .tabs{display:flex;gap:4px;margin:10px 0}
 .tabs button{background:#e9e4e0;color:#555}
 .tabs button.on{background:var(--acc);color:#fff}
@@ -41,7 +41,7 @@ main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
 .rules ul{margin:4px 0 4px 18px;padding:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:10px 0}
 #printArea{display:none}
-.jbar{position:sticky;top:0;z-index:30;background:#fff;padding:8px 0;margin:-10px 0 4px;border-bottom:1px solid #e4d8d2}
+.jbar{position:sticky;top:var(--hh,0px);z-index:30;background:#fff;padding:8px 0;margin:-10px 0 4px;border-bottom:1px solid #e4d8d2}
 #sug{position:fixed;z-index:50;background:#fff;border:1px solid #bbb;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;max-height:300px;overflow:auto;min-width:300px}
 #sug div{padding:5px 10px;cursor:pointer;font-size:13px}#sug div.on,#sug div:hover{background:var(--acc2)}
 #sug div.red{color:#c62828;font-weight:600}#sug div.grey{color:#999}#sug div small{float:right;margin-left:14px;font-weight:400;font-size:11px}
@@ -56,12 +56,18 @@ main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
 .prow small{color:#888;font-size:11.5px}
 .ptot{text-align:right;margin:6px 0}
 .mb{display:flex;gap:8px;margin-top:10px}.mb button{background:#eee;color:#333}.mb button.go{background:var(--acc);color:#fff}
+header.top .nav a.cur{font-weight:700;border-bottom:2px solid #fff}
+#subbar{background:#f1e8e3;border-bottom:1px solid #ddd;padding:6px 20px;display:flex;gap:6px}#subbar button{background:#fff;color:#555;border:1px solid #ccc;padding:5px 14px;font-weight:500}#subbar button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#view1{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}#v1main{min-width:0}
+#monList{position:sticky;top:calc(var(--hh,0px) + 10px);max-height:calc(100vh - var(--hh,0px) - 24px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 0;margin-top:10px}
+#monList h4{margin:8px 12px 3px;font-size:12px;color:#777;letter-spacing:.5px}#monList a{display:flex;justify-content:space-between;gap:6px;padding:5px 12px;cursor:pointer;color:#222;text-decoration:none;font-size:13.5px;border-left:3px solid transparent}#monList a:hover{background:#f4e9e4}#monList a.on{background:#f4e9e4;border-left-color:var(--acc);font-weight:600}#monList a small{color:#888;font-weight:400}
+.vbar{position:sticky;top:var(--hh,0px);z-index:30}
 header.top a.home{font-size:inherit;opacity:1;margin:0}header.top a{color:#fff;text-decoration:none;opacity:.9;font-size:14px;margin-right:12px}header.top a:hover{opacity:1;text-decoration:underline}
 .tabs button{background:#e9e4e0}
-.tabbar{background:#7d2318;padding:0 20px}.tabs{display:flex;gap:2px;margin:0;max-width:1400px}
+.tabbar{background:#7d2318;padding:0 20px}.tabs{display:flex;gap:2px;margin:0}
 .tabs button{background:none;color:#fff;border-radius:0;padding:12px 18px;opacity:.8;border-bottom:3px solid transparent;font-size:15px}
 .tabs button:hover{background:rgba(255,255,255,.1);opacity:1}.tabs button.on{background:none;color:#fff;opacity:1;font-weight:600;border-bottom-color:#fff}
-main{max-width:1400px}
+main{max-width:none}
 .card button,.pvcol button{background:#f2ebe7;color:#444;border:1px solid #ddd}.card button:hover,.pvcol button:hover{background:#e9ddd6}
 button.pri2{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
 .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
@@ -74,11 +80,12 @@ button.pri2{background:var(--acc)!important;color:#fff!important;border-color:va
 </style>
 </head>
 <body>
-<header class="top">
+<div id="topwrap" style="position:sticky;top:0;z-index:50"><header class="top">
  <h1><a class="home" href="denni-menu.html" title="Denní menu (hlavní stránka)">🍽️ Maestro – jídelníčky</a></h1>
- <div class="nav"><a style="font-weight:700;border-bottom:2px solid #fff">Jídelníčky</a><a href="denni-menu.html">Denní menu</a><a href="tisk-jidelnicku.html">Tisk jídelníčku</a></div>
+ <div class="nav"><a href="#jidelnicek" data-sec="jidelnicek">Jídelníček</a><a href="denni-menu.html">Denní menu</a><a href="#jidla" data-sec="jidla">Jídla a pravidla</a><a href="#data" data-sec="data">Data a nastavení</a></div>
 </header>
-<div class="tabbar"><div class="tabs"><button id="tH" class="on">📚 Historie</button><button id="tN">➕ Nový jídelníček</button><button id="tJ">🍴 Seznam jídel</button><button id="tR">📊 Pravidla z historie</button><button id="tD">💾 Data / záloha</button></div></div>
+<div id="subbar"></div></div>
+<div class="tabbar" style="display:none"><div class="tabs"><button id="tH" class="on">📚 Historie</button><button id="tN">➕ Nový jídelníček</button><button id="tJ">🍴 Seznam jídel</button><button id="tR">📊 Pravidla z historie</button><button id="tD">💾 Data / záloha</button></div></div>
 <main>
  <div id="viewH">
   <div class="card"><div class="row2"><b>Rok:</b><select id="hYear"></select><span id="hMonths" class="chips"></span></div>
@@ -87,18 +94,18 @@ button.pri2{background:var(--acc)!important;color:#fff!important;border-color:va
    <div class="pvcol"><div class="row2"><b>Náhled (A4 jako papír)</b><span style="flex:1"></span><button id="hPrint" class="pri2">🖨️ Tisknout</button><button id="hEdit">✏️ Otevřít k úpravě</button></div>
     <div id="hPv" class="pv"><div id="hPvIn" class="pvin"></div></div><div id="hInfo" class="mu"></div></div></div>
  </div>
- <div id="view1" style="display:none">
-  <div class="card"><div class="row2">
+ <div id="view1" style="display:none"><aside id="monList"></aside><div id="v1main">
+  <div class="card vbar"><div class="row2">
    <b>Měsíc:</b><select id="mon"></select><input id="yr" type="number" style="width:84px">
    <b>Varianta:</b><select id="varSel"></select>
    <b>Název:</b><input id="varName" type="text" style="width:210px">
    <button id="bGen" class="pri2">🎲 Vygenerovat</button></div>
    <div class="row2"><button id="bUndo" title="Zpět (Ctrl+Z)">↶ Zpět</button><button id="bRedo" title="Znovu (Ctrl+Y)">↷ Znovu</button><button id="bRules">⚙ Poměr masa</button>
     <span style="flex:1"></span><button id="bFinal">★ Označit jako finální</button><button id="bSave" title="Uložit do složky s daty (Ctrl+S)">💾 Uložit (Ctrl+S)</button><button id="bVers" title="Posledních 10 uložených verzí tohoto měsíce">🕘 Uložené verze</button><button id="bSaveDir" title="Změnit složku, do které se ukládá">📁 Složka…</button><button id="bWord">📄 Word</button><button id="bPrint" class="pri2">🖨️ Tisk</button><button id="bDel" title="Smazat tuto variantu">🗑 Smazat</button></div>
-   <div id="varInfo" class="mu"></div></div>
+   <div id="varInfo" class="mu"></div><div id="steps" style="margin-top:6px;font-size:13px"></div></div>
   <div class="two"><div><div id="note"></div><div id="days"></div></div>
    <div class="pvcol"><div class="row2"><b>Náhled (A4 jako papír)</b></div><div id="nPv" class="pv"><div id="nPvIn" class="pvin"></div></div></div></div>
- </div>
+ </div></div>
  <div id="viewJ" style="display:none">
   <div class="card"><div class="row2 jbar"><b>Seznam jídel</b><input id="jQ" placeholder="Hledat…" style="width:220px;padding:6px 8px;border:1px solid #ccc;border-radius:6px">
    <select id="jT"><option value="">Všechna</option><option value="hlavní">Hlavní jídla</option><option value="salát">Saláty</option><option value="sladké">Sladká jídla</option><option value="fav">⭐ Jen oblíbená</option></select>
@@ -287,7 +294,9 @@ function nearSoup(n,date,gap){for(let k=-gap;k<=gap;k++){if(k==0)continue;const 
  if(d&&!d.closed&&d.soup&&(typeof d.soup=='string'?d.soup:d.soup.n)==n)return true}return false}
 function wpick(list,wf){let tot=0;const ws=list.map(x=>{const w=Math.max(0,wf(x));tot+=w;return w});if(tot<=0)return null;
  let r=Math.random()*tot;for(let i=0;i<list.length;i++){r-=ws[i];if(r<=0)return list[i]}return list[list.length-1]}
-function priceFor(date,g,n,slot){if(isWEorSV(date))return 150;if(g==150&&meatOf(n)=='hovězí')return 150;return 140}
+const PRICE_RAISE=10,PRICE_RAISE_FROM='2027-01-01'; // od 1. 1. 2027 jsou všechna jídla o 10 Kč dražší než v historii
+function priceFor(date,g,n,slot){return basePrice(date,g,n)+(date>=PRICE_RAISE_FROM?PRICE_RAISE:0)}
+function basePrice(date,g,n){return(isWEorSV(date)?150:140)+(g!=400&&n&&meatOf(n)=='hovězí'?10:0)} // hovězí hlavní jídlo je vždy o 10 Kč dražší než běžné jídlo téhož dne
 function prevMeats(date){const s=addD(date,-1);const d=curMap()[s]||KNOWN[s];if(!d||d.closed)return[];return d.items.filter(i=>slotOf(i.g,i.n)=='hlavní').map(i=>meatOf(i.n))}
 const NOHW=/halušk|jitrnic|jelit|prejt|preit|mexick\p{L}*\s+fazol|fazol\p{L}*\s+po\s+mexick/iu; // jídla, která se o víkendu nedávají
 /* Jádro jídla bez přílohy: „kuřecí řízek, brambory“ a „kuřecí řízek s bramborovým salátem“ je totéž jídlo (kvůli pravidlu jednou týdně) */
@@ -327,6 +336,81 @@ function coreNear(day,exclude,core,gap){ // stejné jídlo (bez přílohy) do ±
   if(d&&!d.closed&&d.items.some(i=>slotOf(i.g,i.n)=='hlavní'&&sameCore(CORE(i.n),core)))return true}return false}
 /* Měsíční limity knedlíků (hlavní jídla): běžné/kynuté max. 6×, bramborové max. 3× */
 const KNED_MAX={kn:6,brk:3};
+/* Řízky podle statistik za poslední 4 roky: vepřový typicky 1–2× měsíčně (max. 3), kuřecí 1–3× (max. 4), krůtí 1× (max. 1); stejný druh řízku nejdřív za 10 dní */
+const RIZ_MAX={vepr:2,kur:3,krut:1},RIZ_GAP=10;
+function rizKind(n){n=n||'';if(!/ř[ií]zek|řízky|řízků/i.test(n)||/salát|sýr|hermel|gouda/i.test(n))return'';return /krůt/i.test(n)?'krut':/kuř/i.test(n)?'kur':'vepr'}
+function rizCount(day,exclude,kind){let c=0;if(!cur)return c;for(const d of cur.days){if(d.closed)continue;const its=d.date===day.date?day.items:d.items;
+  for(const i of its)if(i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&rizKind(i.n)===kind)c++}return c}
+/* Další pravidla (z kontroly ledna a února 2027) */
+const SK=[['cock',/čočk|čoč/i],['faz',/fazol/i],['hra',/hrach/i],['zel',/zel[ií]m?(?![\p{L}])|zelo(?![\p{L}])|kapust/iu],['spe',/špen[aá]t/i],['bro',/brokolic/i],['kvet',/květák/i],['kro',/kroup/i],['hub',/houb|žampi/i],['raj',/rajsk/i],['kop',/kopr/i],['gul',/gul[aá]š/i]];
+/* SLOŽENÍ JÍDEL (podle receptů z internetu). Program si pamatuje celé složení (hlavní + vedlejší suroviny – využije se třeba pro alergeny),
+   ale pravidla „stejná surovina v jednom dni“ hlídají JEN hlavní suroviny (klíče v posledním sloupci). Vedlejší (šunka v kapse, sýr v holandském řízku…) nehrají roli. */
+const COMPOS=[ // [vzor názvu, jídlo, hlavní suroviny, vedlejší suroviny, klíče pro pravidla]
+ [/kapsa|cordon|kapsy/i,'Kuřecí kapsa',['kuřecí prsa'],['šunka','sýr (hermelín / niva / čedar / eidam)'],[]],
+ [/kuř\S*\s+(smažen\S*\s+)?řízek|smažen\S*\s+kuř\S*\s+řízek/i,'Kuřecí řízek',['kuřecí prsa'],['mouka','vejce','strouhanka','olej'],[]],
+ [/hověz\S*\s+gul[aá]š/i,'Hovězí guláš',['hovězí maso (kližka / plec)','cibule'],['sladká paprika','kmín','majoránka','česnek'],['gul']],
+ [/svíčkov/i,'Svíčková na smetaně',['hovězí svíčková','smetana'],['mrkev','petržel','celer','cibule','ocet','cukr','koření'],[]],
+ [/holandsk/i,'Holandský řízek',['mleté vepřové maso (plec + bůček)'],['sýr (gouda / eidam, jen malé množství)','mléko','petržel','mouka','vejce','strouhanka'],[]],
+ [/vepřov\S*\s+(smažen\S*\s+)?řízek|smažen\S*\s+vepřov\S*\s+řízek/i,'Vepřový řízek',['vepřové maso (kýta / krkovice)'],['mouka','vejce','strouhanka','sádlo / olej'],[]],
+ [/segedín/i,'Segedínský guláš',['vepřové maso (plec / krkovice)','kysané zelí'],['cibule','sladká paprika','kmín','smetana'],['zel']],
+ [/smažen\S*\s+(?:uzen\S*\s+)?(?:sýr|hermelín|gouda|mozzarella|eidam|camembert)/i,'Smažený sýr',['sýr (eidam / hermelín / gouda)'],['mouka','vejce','strouhanka','olej'],['syr']],
+ [/pečen\S*\s+kuř(e|ec)/i,'Pečené kuře',['kuře (celé)'],['kmín','paprika','majoránka','česnek','sůl'],[]],
+ [/smažen\S*\s+květák/i,'Smažený květák',['květák'],['mouka','vejce','strouhanka','olej'],['kvet']],
+ [/vepřo[\s-]*knedlo/i,'Vepřo-knedlo-zelo',['pečené vepřové maso','knedlík','kysané zelí'],['cibule','česnek','mouka'],['zel']],
+/* dalších 10 nejčastějších jídel za poslední rok */
+ [/kuř\S*\s+nudličk\S*\s+na\s+kari/i,'Kuřecí nudličky na kari',['kuřecí maso (nudličky)','smetana'],['kari koření','cibule','česnek','sójová omáčka'],[]],
+ [/kuř\S*\s+nudličk\S*\s+na\s+česneku/i,'Kuřecí nudličky na česneku',['kuřecí maso (nudličky)','česnek'],['cibule','smetana nebo vývar','sůl','pepř'],[]],
+ [/vepřov\S*\s+směs/i,'Vepřová směs',['vepřové maso (nudličky / kostky)','paprika','cibule'],['žampiony','česnek','sladká paprika','rajčata','smetana'],[]],
+ [/výpečk/i,'Vepřové výpečky',['pečené vepřové maso (plec / bůček)','cibule'],['kmín','česnek','sádlo','sůl'],[]],
+ [/zapékan\S*\s+těstovin\S*\s+s\s+uzen/i,'Zapékané těstoviny s uzeným masem',['těstoviny','uzené maso'],['smetana','vejce','cibule','sýr'],[]],
+ [/koprov/i,'Koprová omáčka',['kopr','smetana nebo mléko','vejce'],['máslo','mouka','vývar','ocet','cukr','brambory nebo knedlík'],[]],
+ [/čočk\S*\s+na\s+kyselo/i,'Čočka na kyselo',['čočka','cibule'],['ocet','sádlo / máslo','mouka','bobkový list','vejce / klobása'],[]],
+ [/kuř\S*\s+plát\S*\s+na\s+žampi/i,'Kuřecí plátek na žampiónech',['kuřecí prsa','žampiony'],['smetana','cibule','česnek','mouka','petržel'],[]],
+ [/mexick\S*\s+fazol/i,'Mexické fazole',['fazole','maso (mleté / kuřecí)'],['rajčata','kukuřice','cibule','česnek','chilli','kmín'],[]],
+ [/(vepřov|pečen)\S*\s+krkovi[čc]k/i,'Vepřová krkovička',['vepřová krkovice'],['česnek','kmín','cibule','sádlo / olej','sůl'],[]]
+];
+const composOf=n=>COMPOS.find(c=>c[0].test(n||''))||null;
+/* PODROBNÉ SLOŽENÍ A POSTUP (podle receptů z českých kuchařek a webů; orientační, množství pro cca 4 porce) – zobrazí se druhým kliknutím na složení */
+const SLOZ_DET={
+'Kuřecí kapsa':{i:['4 kuřecí prsa (cca 600 g)','120 g šunky','120 g sýra (hermelín / niva / čedar / eidam)','sůl, mletý pepř','mouka, 2 vejce, strouhanka (trojobal)','olej nebo sádlo na smažení'],p:'Prsa nařízněte podélně na kapsu, osolte a opepřete. Vložte šunku a sýr, zajistěte párátkem, obalte v mouce, vejci a strouhance a smažte dozlatova (cca 3 min z každé strany) nebo dopečte v troubě.'},
+'Kuřecí řízek':{i:['600 g kuřecích prsou','sůl, pepř','mouka (cca 50 g), 2 vejce, strouhanka (cca 100 g)','olej nebo sádlo na smažení'],p:'Prsa nakrájejte na plátky, naklepejte, osolte, opepřete. Obalte v mouce, vejci a strouhance. Smažte v rozpáleném tuku dozlatova, 2–3 min z každé strany, nechte okapat.'},
+'Hovězí guláš':{i:['1 kg hovězího (kližka / plec / krk)','cca 500 g cibule (1 : 2 k masu)','2 lžíce sladké papriky','1 lžička drceného kmínu','majoránka, 2–3 stroužky česneku','sůl, pepř, bobkový list','sádlo nebo olej','chléb nebo mouka na zahuštění'],p:'Cibuli osmahněte dozlatova na tuku, přidejte maso, osolte a zprudka opečte. Stáhněte z plamene, vmíchejte papriku (nesmí zhořknout), zalijte vodou a duste 2–2,5 h do měkka. Na konci přidejte česnek, kmín a majoránku, případně zahustěte.'},
+'Svíčková na smetaně':{i:['1 kg hovězí svíčkové (nebo ze zadního)','kořenová zelenina: mrkev, petržel, celer, cibule (cca 2 : 1 : 1 k masu)','slanina na špikování / sádlo','ocet, cukr (nálev), sůl','celý pepř, nové koření, bobkový list, hřebíček','200–250 ml smetany ke šlehání','citron, brusinky, šlehačka (na podávání)'],p:'Maso osolte, orestujte na tuku, přidejte zeleninu a koření, podlijte a dusejte 2–2,5 h. Zeleninu rozmixujte, dochuťte octem a cukrem, přidejte smetanu a krátce povařte. Podávejte s houskovým knedlíkem.'},
+'Holandský řízek':{i:['600 g mletého vepřového (plec + bůček)','100–140 g tvrdého sýra (gouda / eidam), jen malé množství','1 rohlík nebo 100 ml mléka','petrželová nať, sůl, pepř','mouka, 2 vejce, strouhanka','olej na smažení'],p:'Maso smíchejte s nastrouhaným sýrem, namočeným rohlíkem (nebo mlékem), petrželkou a kořením. Tvarujte placky, obalte v mouce, vejci a strouhance a smažte dozlatova z obou stran.'},
+'Vepřový řízek':{i:['600 g vepřové kýty nebo krkovice','sůl, pepř','mouka (cca 50 g), 2–3 vejce, strouhanka (cca 100 g)','sádlo nebo olej na smažení'],p:'Maso nakrájejte na plátky, dobře naklepejte, osolte a opepřete. Obalte v mouce, vejci a strouhance (jemně přitlačte). Smažte v dostatku tuku z obou stran dozlatova; vídeňský způsob = obal „bublinkuje“.'},
+'Segedínský guláš':{i:['750 g vepřové plece nebo krkovice','500–1000 g kysaného zelí','2 střední cibule','2 lžíce sladké papriky','1 lžička kmínu, sůl','50 g sádla','200 g kysané smetany nebo šlehačky + 20 g mouky'],p:'Cibuli osmahněte dorůžova (tmavá zhořkne), přidejte maso, papriku, kmín a dusejte do poloměkka. Přidejte zelí i s trochou nálevu a duste cca 30 min. Smetanu rozkvedlejte s moukou, vmíchejte a krátce povařte.'},
+'Smažený sýr':{i:['plátky eidamu 30 % (tl. cca 1,5 cm, 150–200 g), nebo hermelín / gouda','mouka (cca 40 g)','2 vejce, špetka soli','strouhanka (cca 80 g)','olej na smažení','tatarská omáčka'],p:'Sýr obalte v mouce, vejci a strouhance, pro jistotu obal zopakujte. Smažte v rozpáleném oleji rychle dozlatova (cca 2 min z každé strany), ihned podávejte.'},
+'Pečené kuře':{i:['1 celé kuře (cca 1,5 kg)','sůl, drcený kmín, paprika','majoránka, česnek','sádlo nebo máslo (i bylinkové)','cibule','trocha vody na podlévání'],p:'Kuře osolte a potřete kořením a tukem, vložte do pekáče, podlijte. Pečte cca 1–1,5 h při 180 °C, občas podlévejte, na konci pečte odkryté dozlatova.'},
+'Smažený květák':{i:['1 květák','3 vejce','mouka (cca 70 g)','strouhanka, sůl','olej na smažení','tatarská omáčka'],p:'Květák rozeberte na růžičky a krátce předvařte v osolené vodě, aby byl poloměkký. Obalte v mouce, vejci a strouhance, smažte v oleji dozlatova.'},
+'Vepřo-knedlo-zelo':{i:['1 kg vepřové plece nebo krkovice','cibule (cca 650 g na maso i zelí)','kysané zelí, kmín, cukr','česnek, sůl, sádlo','mouka (na zahuštění šťávy)','houskové nebo bramborové knedlíky'],p:'Maso osolte, potřete česnekem a kmínem, pečte na cibuli cca 2–3 h při 160 °C, podlévejte. Zelí dusejte s kmínem a špetkou cukru. Šťávu zahustěte moukou. Podávejte s knedlíkem.'},
+'Kuřecí nudličky na kari':{i:['600 g kuřecích prsou','1–2 lžíce kari koření','1 cibule, 2 stroužky česneku','150–200 ml smetany na vaření','sójová omáčka, sůl','olej'],p:'Maso nakrájejte na nudličky, zprudka opečte, přidejte cibuli, česnek a kari. Zalijte trochou vody, dusejte a na konci přidejte smetanu. Podávejte s rýží.'},
+'Kuřecí nudličky na česneku':{i:['600 g kuřecích prsou','4 stroužky česneku','200–250 ml smetany nebo vývaru','cibule, sůl, pepř','olej'],p:'Maso nakrájené na nudličky osmahněte, přidejte česnek, zalijte vývarem a smetanou a nechte krátce zredukovat. Podávejte s rýží nebo těstovinami. (Složení odvozeno z podobných receptů.)'},
+'Vepřová směs':{i:['600 g vepřového (kýta / krkovice)','paprika (čerstvá) a cibule','žampiony, 2 stroužky česneku','sladká paprika, sůl, pepř','případně rajčata nebo smetana','olej / sádlo'],p:'Maso nakrájené na nudličky osmahněte s cibulí, přidejte papriku, žampiony a koření, podlijte a dusejte do měkka. Podávejte s rýží. (Složení odvozeno z podobných receptů.)'},
+'Vepřové výpečky':{i:['600 g vepřové plece + 600 g bůčku bez kosti','3 cibule','6 stroužků česneku','1 lžíce kmínu (část drcená do masa, část celý k cibuli)','sůl, sádlo'],p:'Maso potřete solí, česnekem a drceným kmínem. Do pekáče dejte cibuli, česnek a kmín, na to maso. Pečte přikryté pomalu (cca 140–160 °C) 2–3 h, na konci odkryjte, aby kůrka zezlatla.'},
+'Zapékané těstoviny s uzeným masem':{i:['300 g těstovin','300 g uzeného masa','2 cibule','4 vejce + 50 ml mléka (nebo smetana)','kmín, sůl, pepř','olej / tvrdý sýr na posypání'],p:'Těstoviny uvařte o 2–3 min kratší dobu. Smíchejte s osmaženou cibulí a nakrájeným uzeným masem, zalijte vaječnou směsí s mlékem nebo smetanou a pečte dozlatova (cca 25–30 min při 180 °C).'},
+'Koprová omáčka':{i:['kopr (hrst, čerstvý)','50 g másla + 50 g hladké mouky (jíška)','500 ml vývaru','150–200 ml smetany ke šlehání','ocet (cca 2–3 lžíce), cukr, sůl, pepř','vejce natvrdo / vařené hovězí','brambory nebo houskový knedlík'],p:'Z másla a mouky udělejte jíšku, zalijte vývarem a povařte. Přidejte smetanu, sůl, cukr a ocet (sladkokyselá chuť), mimo oheň vmíchejte nasekaný kopr. Podávejte s vejci nebo hovězím a bramborami / knedlíkem.'},
+'Čočka na kyselo':{i:['250–300 g čočky (hnědá / zelená)','1 cibule, bobkový list, sůl, pepř','30 g sádla nebo másla + 1 lžíce hladké mouky (jíška)','ocet (kvasný), špetka cukru','česnek (podle chuti)','vejce, klobása nebo párek, okurka, chléb'],p:'Čočku uvařte do měkka s bobkovým listem. Z cibule, tuku a mouky připravte jíšku, přidejte k čočce a povařte. Až na konci dochuťte octem, solí, pepřem a cukrem. Podávejte s vejcem, klobásou a kyselou okurkou.'},
+'Kuřecí plátek na žampiónech':{i:['600 g kuřecích prsou','300–400 g žampionů','1 cibule / šalotka, 2 stroužky česneku','150–200 ml smetany na vaření','mouka na obalení, sůl, pepř, petrželka','olej / máslo'],p:'Plátky naklepejte, osolte, obalte v mouce a opečte. Na pánvi osmahněte cibuli a žampiony, zalijte smetanou, krátce povařte, vraťte maso a prohřejte. Posypte petrželkou.'},
+'Mexické fazole':{i:['2 plechovky fazolí (po 400 g) nebo namočené suché','400 g mletého masa (hovězí / vepřové / kuřecí)','cibule, 2–3 stroužky česneku','rajčatový protlak / rozkrájená rajčata','kukuřice, chilli, mletý kmín, koriandr','sůl, pepř, olej'],p:'Cibuli a česnek osmahněte, přidejte mleté maso a opečte, přidejte koření, rajčata a vodu a duste cca 20–50 min. Přidejte fazole a kukuřici, prohřejte, dochuťte. (Složení odvozeno z podobných receptů.)'},
+'Vepřová krkovička':{i:['1 kg vepřové krkovice','3 cibule','2–3 stroužky česneku','1 lžička kmínu (drceného)','sůl, pepř, případně rozmarýn','2 lžíce sádla nebo oleje'],p:'Maso potřete solí, česnekem, kmínem a pepřem. Dejte do pekáče na cibuli, podlijte trochou vody a pečte cca 1,5–2 h při 180 °C, občas podlijte. Podávejte s bramborami nebo knedlíkem.'}
+};
+
+const soupKeys=n=>{n=n||'';const k=new Set(SK.filter(([k,r])=>r.test(n)).map(x=>x[0]));const c=composOf(n);if(c)c[4].forEach(x=>k.add(x));return[...k]}; // klíčové (hlavní) suroviny jídla
+window.MAESTRO_SLOZENI=COMPOS;
+const clashSM=(soup,n)=>{const a=soupKeys(soup);return a.length>0&&soupKeys(n).some(k=>a.includes(k))}; // polévka a jídlo ze stejné suroviny v jednom dni ne
+const rawKeys=(day,exclude)=>new Set(day.items.filter(i=>i!==exclude&&i.n).flatMap(i=>soupKeys(i.n))); // suroviny (fazole, zelí…) už použité v jiných jídlech dne
+const ZELI_RE=SK[3][1],ZELI_MAX=2,ZELI_WIN=7; // zelí/kapusta: nejvýš 2× za 7 dní
+function zeliCountAt(date,day,exclude){const d=date===day.date?day:(curMap()[date]||KNOWN[date]);if(!d||d.closed)return 0;return d.items.filter(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&ZELI_RE.test(i.n)).length}
+function zeliOver(day,exclude){for(let s=-(ZELI_WIN-1);s<=0;s++){let c=1;for(let k=0;k<ZELI_WIN;k++)c+=zeliCountAt(addD(day.date,s+k),day,exclude);if(c>ZELI_MAX)return true}return false}
+function rizAdj(day,exclude){for(const k of[-1,1]){const s=addD(day.date,k),d=curMap()[s]||KNOWN[s];if(d&&!d.closed&&d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&rizKind(i.n)))return true}return false} // řízek dva dny po sobě ne
+const LIM=[[/játr/i,2,'játra']]; // měsíční limity: játra (jakákoli) nejvýš 2× za měsíc
+function limCount(day,exclude,re){let c=0;if(!cur)return c;for(const d of cur.days){if(d.closed)continue;const its=d.date===day.date?day.items:d.items;for(const i of its)if(i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&re.test(i.n))c++}return c}
+const FAM=[[/smažen\S*\s+(?:uzen\S*\s+)?(?:sýr|hermelín|gouda|mozzarella|eidam|camembert)/i,3,'smažený sýr'],[/játr/i,2,'játra'],[/sekan/i,7,'sekaná'],[/steak/i,5,'steak'],[/kotlet/i,3,'kotleta']]; // stejný druh jídla (i s jinou přílohou/omáčkou) ne dřív než za N dní
+function famNear(day,exclude,re,gap){for(let k=-(gap-1);k<=gap-1;k++){if(k==0)continue;const s=addD(day.date,k),d=curMap()[s]||KNOWN[s];if(!d||d.closed)continue;if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&re.test(i.n)))return true}return false}
+const soupStem=n=>NORM0(String(n||'')).split(' ')[0].slice(0,5);
+function soupsUsed(day){const u=new Set();if(!cur)return u;for(const d of cur.days){if(d.closed||d.date===day.date||isWE(d.date))continue;const n=d.soup&&(typeof d.soup=='string'?d.soup:d.soup.n);if(n)u.add(soupStem(n))}return u} // všední polévky se v měsíci neopakují
+function rizNear(day,exclude,kind){for(let k=-(RIZ_GAP-1);k<=RIZ_GAP-1;k++){if(k==0)continue;const s=addD(day.date,k),d=curMap()[s]||KNOWN[s];if(!d||d.closed)continue;
+  if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&rizKind(i.n)===kind))return true}return false}
 function knedKind(n){n=n||'';if(!/knedl/i.test(n))return'';return /(bram[\p{L}]*\.?|br\.)\s*knedl|knedl[\p{L}]*\s+bramborov/iu.test(n)?'brk':'kn'}
 function knedCount(day,exclude,kind){let c=0;if(!cur)return c;
  for(const d of cur.days){if(d.closed)continue;const its=d.date===day.date?day.items:d.items;
@@ -357,6 +441,13 @@ function pickMain(day,exclude,relax){ // vybere hlavní jídlo
  let c=POOL.mains.filter(x=>!nearUse(x.key,day.date,relax>=2?Math.floor(cfg.gap/2):cfg.gap,true));
  {const nm=c.filter(x=>REPEAT_OK.test(x.n)||!monthHas(day,exclude,CORE(x.n)));if(nm.length)c=nm} // ideálně se jídlo v měsíci neopakuje
  {const nk=c.filter(x=>!coreNear(day,exclude,CORE(x.n),7));if(nk.length)c=nk} // stejné jídlo (i s jinou přílohou) ne dřív než za týden
+ for(const kd of ['vepr','kur','krut'])if(rizCount(day,exclude,kd)>=RIZ_MAX[kd]||rizNear(day,exclude,kd)){const nk=c.filter(x=>rizKind(x.n)!==kd);if(nk.length)c=nk} // řízky: měsíční limit a odstup
+ {const sn=day.soup&&day.soup.n;if(sn){const nm=c.filter(x=>!clashSM(sn,x.n));if(nm.length)c=nm}} // polévka a jídlo ze stejné suroviny ne
+ {const dk=rawKeys(day,exclude);if(dk.size){const nm=c.filter(x=>!soupKeys(x.n).some(k=>dk.has(k)));if(nm.length)c=nm}} // 2 jídla ze stejné suroviny v jednom dni ne
+ if(zeliOver(day,exclude)){const nm=c.filter(x=>!ZELI_RE.test(x.n));if(nm.length)c=nm} // zelí max. 2× za 7 dní
+ if(rizAdj(day,exclude)){const nm=c.filter(x=>!rizKind(x.n));if(nm.length)c=nm} // řízek dva dny po sobě ne
+ for(const[re,mx]of LIM)if(limCount(day,exclude,re)>=mx){const nm=c.filter(x=>!re.test(x.n));if(nm.length)c=nm}
+ for(const[re,gp]of FAM)if(famNear(day,exclude,re,gp)){const nm=c.filter(x=>!re.test(x.n));if(nm.length)c=nm}
  for(const kd of ['kn','brk'])if(knedCount(day,exclude,kd)>=KNED_MAX[kd]){const nk=c.filter(x=>knedKind(x.n)!==kd);if(nk.length)c=nk} // měsíční limit knedlíků
  if(others.length&&!others.some(i=>HAS_RB(i.n))){const nr=c.filter(x=>x.sides.some(y=>y=='brambory'||y=='rýže'));if(nr.length)c=nr} // v dni aspoň jedno jídlo s bramborami nebo rýží
  if(others.some(i=>FRIED.test(i.n))){const nf=c.filter(x=>!FRIED.test(x.n));if(nf.length)c=nf} // 2× smažené v jednom dni ne
@@ -372,7 +463,7 @@ function pickMain(day,exclude,relax){ // vybere hlavní jídlo
  if(weekBeef(day,exclude)>0){const nb=c.filter(x=>x.meat!='hovězí');if(nb.length)c=nb} // max. jedno hovězí týdně
  if(we){const nh=c.filter(x=>!NOHW.test(x.n)&&x.meat!='krůtí');if(nh.length)c=nh} // halušky ne o víkendu
  if(relax<1)c=c.filter(x=>!(MEATS.includes(x.meat)&&om.includes(x.meat)));
- if(relax<3)c=c.filter(x=>!x.sides.some(s=>os.includes(s)));
+ if(relax<3)c=c.filter(x=>!sidesOf(fixName(x.n)).some(s=>os.includes(s))); // příloha se počítá i s doplněnou (např. zapékané rybí filé → brambory)
  const dw=x=>{let w=x.w*(sv?(x.sv>0?3:(x.wd>0?1:.3)*(x.we>0&&!x.wd?.5:1)):we?(x.we>0?3:1):(x.wd>0?1:.2));
   if(soup.includes('hověz')&&x.meat=='hovězí')w*=.3;if(soup.includes('kuřec')&&x.meat=='kuřecí')w*=.3;
   if(soup.includes('brambor')&&x.sides.includes('brambory'))w*=.3;if(soup.includes('hrachov')&&x.meat=='vepřové'&&/uzen/i.test(x.n))w*=.6;
@@ -390,11 +481,13 @@ function pickMain(day,exclude,relax){ // vybere hlavní jídlo
   if(rn>=4&&PCT[k]>0){w*=Math.max(.25,Math.min(4,(PCT[k]/100+.02)/((real[k]||0)/rn+.02)))}return w});
  return cat?wpick(cats[cat],dw):wpick(c,dw)}
 function pickC(day,exclude,forceKind){
- const wd=pd(day.date).getDay();const kind=forceKind||(wd==4&&Math.random()<STATS.sweet[wd]?'sladké':'salát'); // sladké jen ve čtvrtek
+ const wd=pd(day.date).getDay();const kind=forceKind||(wd==4?'sladké':'salát'); // sladké jen ve čtvrtek a ve čtvrtek vždy
  const pool=kind=='sladké'?POOL.sweets:POOL.salads;
  let c=pool.filter(x=>!nearUse(x.key,day.date,cfg.gap,true));if(!c.length)c=pool.filter(x=>!nearUse(x.key,day.date,Math.floor(cfg.gap/2),true));
  {const nm=c.filter(x=>REPEAT_OK.test(x.n)||!monthHas(day,exclude,CORE(x.n)));if(nm.length)c=nm}
  {const dm=day.items.filter(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní').map(i=>CORE(i.n));if(dm.length){const o=c.filter(x=>!neverTogether(CORE(x.n),dm));if(o.length)c=o}}
+ {const sn=day.soup&&day.soup.n;if(sn){const o=c.filter(x=>!clashSM(sn,x.n));if(o.length)c=o}}
+ {const dk=rawKeys(day,exclude);if(dk.size){const o=c.filter(x=>!soupKeys(x.n).some(k=>dk.has(k)));if(o.length)c=o}}
  const sk=day.soup&&day.soup.n?day.soup.n.toLowerCase():'',mc=day.items.filter(i=>slotOf(i.g,i.n)=='hlavní').map(i=>CORE(i.n));
  return wpick(c,x=>{const xc=CORE(x.n);let pc=0;for(const m of mc)pc+=PAIRS[[m,xc].sort().join('|')]||0;
   return x.w*dowF(x,pd(day.date).getDay())*(x.last&&(pd(day.date)-pd(x.last))/864e5<45?.6:1)*(1+Math.min(pc,5)*.2)*(sk?1+Math.min(SPAIR[sk+'|'+xc]||0,6)*.1:1)})}
@@ -415,7 +508,10 @@ const DAYPREF=[[/koprov\p{L}*\s+omáčk/iu,5],[/kuře\s+na\s+paprice/i,1],[/žeb
 function pickSoup(day){
  const we=isWE(day.date);let pool=we?POOL.soupsWe:POOL.soupsWd;const gap=we?3:cfg.soupGap;
  if(we){const re=SOUP_WE[pd(day.date).getDay()];if(re){const pp=pool.filter(x=>re.test(x.n));if(pp.length)pool=pp}} // sobota = hovězí, neděle = kuřecí/slepičí
- let c=pool.filter(x=>!nearSoup(x.n,day.date,gap));if(!c.length)c=pool;return wpick(c,x=>x.w)}
+ let c=pool.filter(x=>!nearSoup(x.n,day.date,gap));if(!c.length)c=pool;
+ if(!we){const u=soupsUsed(day);const o=c.filter(x=>!u.has(soupStem(x.n)));if(o.length)c=o} // všední polévka se v měsíci opakuje jen v nouzi
+ {const ms=day.items.filter(i=>slotOf(i.g,i.n)=='hlavní'||slotOf(i.g,i.n)=='salát');if(ms.length){const o=c.filter(x=>!ms.some(i=>clashSM(x.n,i.n)));if(o.length)c=o}}
+ return wpick(c,x=>x.w)}
 /* Jídla, u kterých se někdy zapomíná příloha: [vzor názvu, příloha, která se má doplnit] */
 const DEFAULT_SIDE=[[/zap[eé][kč]\S*\s+(rybí\s+)?filé.*(vejc|vajíč)/i,'brambory']];
 function fixName(n){const l=n||'';if(/brambor|bramb\.|rýž|těstovin|knedl|chléb|chleb|kaše|hranol|salát/i.test(l))return l;
@@ -481,6 +577,13 @@ function check(day){const w=[];if(day.closed)return w;
  for(const kd of ['kn','brk']){const mine=mains.filter(i=>knedKind(i.n)===kd);if(!mine.length||!cur)continue;let before=0;
   for(const dd of cur.days){if(dd.date>=day.date)break;if(dd.closed)continue;before+=dd.items.filter(i=>slotOf(i.g,i.n)=='hlavní'&&knedKind(i.n)===kd).length}
   if(before+mine.length>KNED_MAX[kd]&&before<KNED_MAX[kd]+0||before>=KNED_MAX[kd])w.push((kd=='brk'?'bramborové knedlíky':'knedlíky')+' víc než '+KNED_MAX[kd]+'× za měsíc')}
+ for(const kd of ['vepr','kur','krut']){const m=mains.find(i=>rizKind(i.n)===kd);if(!m)continue;if(rizCount(day,m,kd)>=RIZ_MAX[kd])w.push('řízků „'+({vepr:'vepřový',kur:'kuřecí',krut:'krůtí'})[kd]+'“ víc než '+RIZ_MAX[kd]+'× za měsíc');else if(rizNear(day,m,kd))w.push('stejný řízek častěji než za '+RIZ_GAP+' dní')}
+ {const zm=mains.find(i=>ZELI_RE.test(i.n));if(zm&&zeliOver(day,zm))w.push('zelí/kapusta víc než '+ZELI_MAX+'× za '+ZELI_WIN+' dní')}
+ if(mains.some(i=>rizKind(i.n))&&rizAdj(day,mains.find(i=>rizKind(i.n))))w.push('řízek dva dny po sobě')
+ for(const[re,mx,nm]of LIM){const m=mains.find(i=>re.test(i.n));if(m&&limCount(day,m,re)>=mx)w.push(nm+' víc než '+mx+'× za měsíc')}
+ for(const[re,gp,nm]of FAM){const m=mains.find(i=>re.test(i.n));if(m&&famNear(day,m,re,gp))w.push(nm+' častěji než za '+gp+' dní')}
+ {const sn=day.soup&&(typeof day.soup=='string'?day.soup:day.soup.n);if(sn){if(day.items.some(i=>clashSM(sn,i.n)))w.push('polévka a jídlo ze stejné suroviny');{const kc={};for(const i of day.items)for(const k of soupKeys(i.n))kc[k]=(kc[k]||0)+1;if(Object.values(kc).some(v=>v>1))w.push('dvě jídla ze stejné suroviny v jednom dni')}if(!isWE(day.date)&&soupsUsed(day).has(soupStem(sn)))w.push('polévka se v měsíci opakuje')}}
+ if(pd(day.date).getDay()==4&&!isWEorSV(day.date)&&day.items.length>=3&&!day.items.some(i=>slotOf(i.g,i.n)=='sladké'))w.push('ve čtvrtek chybí sladké jídlo')
  if(mains.length>=2&&!mains.some(i=>HAS_RB(i.n)))w.push('v dni chybí jídlo s bramborami nebo rýží');
  if(mains.filter(i=>FRIED.test(i.n)).length>1)w.push('2× smažené jídlo v jednom dni');
  {const f=mains.find(i=>FILE_RE.test(i.n));if(f&&fileNear(day,f))w.push('rybí filé častěji než jednou za '+FILE_GAP+' dní')}
@@ -644,20 +747,23 @@ document.getElementById('cfgGap').onchange=e=>{cfg.gap=+e.target.value;localStor
 document.getElementById('cfgSoup').onchange=e=>{cfg.soupGap=+e.target.value;localStorage.setItem('maestro_cfg',JSON.stringify(cfg))};
 /* ================= Seznam jídel ================= */
 const MEAT_OPTS=['kuřecí','vepřové','hovězí','krůtí','ryba','mleté','bezmasé'];
-let jEdit=null,jShown=0,jSort=null,jSels=new Set(),jShowDel=false; // jSel = klíč označeného jídla (první klik označí, druhý otevře úpravu)
+let jEdit=null,jShown=0,jSort=null,jSels=new Set(),jDet=new Set(),jShowDel=false; // jSel = klíč označeného jídla (první klik označí, druhý otevře úpravu)
  // jSort = {k:sloupec,d:1|-1} po kliknutí na záhlaví sloupce
+function slozCell(x){const c=composOf(x.n),sel=jSels.has(x.key),dt=sel&&jDet.has(x.key)&&c?SLOZ_DET[c[1]]:null;
+ if(!c)return'<td style="min-width:190px"><span title="Složení tohoto jídla program zatím nezná" style="color:#bbb;font-size:1.3em;line-height:1">●</span>'+(sel?' <span class="mu" style="font-size:12px">složení zatím neznámé</span>':'')+'</td>';
+ return'<td class="slz" data-has="1" style="min-width:240px;max-width:460px;font-size:12.5px"><span title="Program zná složení tohoto jídla" style="color:#e0a800;font-size:1.3em;line-height:1">●</span> '+esc(c[2].join(', '))+(sel?'<div style="margin-top:3px;padding-top:3px;border-top:1px dashed #d9c27a"><b>Podrobné složení</b><br><b>Hlavní:</b> '+esc(c[2].join(', '))+'<br><b>Vedlejší:</b> '+esc(c[3].join(', '))+(SLOZ_DET[c[1]]?'<div class="mu" style="font-size:11px;margin-top:3px">'+(dt?'▲ kliknutím na složení sbalíte recept':'▼ kliknutím na složení rozbalíte recept (koření, postup)')+'</div>':'')+(dt?'<div style="margin-top:5px;padding:5px;background:#fffbea;border:1px solid #e8d48a;border-radius:4px"><b>Recept podle kuchařek</b> <span class="mu">(orientačně, cca 4 porce)</span><ul style="margin:3px 0 3px 16px;padding:0">'+dt.i.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><b>Postup:</b> '+esc(dt.p)+'</div>':'')+'</div>':'<span class="mu" style="font-size:11px"> (kliknutím rozbalíte)</span>')+'</td>'}
 const JCOLS=[['n','Název'],['slot','Typ'],['meat','Maso'],['g','g'],['c1','Za rok'],['c3','Za 3 roky'],['c','Celkem'],['wk','Všední (4 r.)'],['we4','Víkend (4 r.)'],['sv4','Svátek (4 r.)'],['dow','Dny (4 r.)'],['prio','Priorita'],['last','Naposledy']];
 function dishAll(){buildPool();return[...POOL.mains,...POOL.salads,...POOL.sweets]}
 function renderDishes(){
  const q=NORM(document.getElementById('jQ').value||''),qs=(document.getElementById('jQ').value||'').toLowerCase().trim(),t=document.getElementById('jT').value,so=document.getElementById('jS').value;
  let L=dishAll().filter(x=>(!t||(t=='fav'?!!x.fav:x.slot==t))&&(!qs||x.n.toLowerCase().includes(qs)||(q&&x.key.includes(q))));
- L.forEach(x=>{x.wk=Math.max(0,(x.wd4||0)-(x.sv4||0))});
+ L.forEach(x=>{x.wk=Math.max(0,(x.wd4||0)-(x.sv4||0));x.sl=composOf(x.n)?1:0});
  if(jSort){const k=jSort.k,d=jSort.d,txt=k=='n'||k=='slot'||k=='meat'||k=='last';L.sort((a,b)=>{let x=a[k],y=b[k];if(txt){x=String(x||'');y=String(y||'');const r=k=='n'?x.localeCompare(y,'cs'):x.localeCompare(y);return (r||a.n.localeCompare(b.n,'cs'))*d}x=+x||0;y=+y||0;return (x-y)*d||a.n.localeCompare(b.n,'cs')})}
  else L.sort(so=='c'?(a,b)=>b.c-a.c:so=='1'?(a,b)=>b.c1-a.c1||b.c3-a.c3:so=='3'?(a,b)=>b.c3-a.c3:so=='p'?(a,b)=>(b.prio||0)-(a.prio||0)||b.c3-a.c3:so=='l'?(a,b)=>(b.last||'').localeCompare(a.last||''):(a,b)=>a.n.localeCompare(b.n,'cs'));
  document.getElementById('jCnt').textContent=L.length+' jídel';
  const lim=400,show=L.slice(0,lim);
- document.getElementById('jTbl').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="text-align:left;background:#f4e9e4">'+JCOLS.map(([k,t],i)=>`<th data-sk="${k}" title="Kliknutím seřadíte (znovu = opačně)" style="cursor:pointer;user-select:none;white-space:nowrap${i==0?';padding:5px':''}">${t}${jSort&&jSort.k==k?(jSort.d>0?' ▲':' ▼'):''}</th>`).join('')+`<th data-sk="fav" title="Kliknutím seřadíte oblíbená / neoblíbená (znovu = opačně)" style="cursor:pointer;user-select:none;white-space:nowrap"><span style="color:#e0a800">★</span> Oblíbené${jSort&&jSort.k=='fav'?(jSort.d>0?' ▲':' ▼'):''}</th></tr>`+
-  show.map(x=>`<tr data-rk="${esc(x.key)}" style="border-top:1px solid #eee;cursor:pointer;${jSels.has(x.key)?'background:#fff2c9;outline:2px solid #e0a800;outline-offset:-2px':''}"><td style="padding:4px 5px">${x.fav?'⭐ ':''}${esc(x.n)}${x.added?' <small style="color:#2e7d32">(nové)</small>':''}${x.only?' <small style="color:#777">('+(x.only=='wd'?'jen všední':'jen víkend')+')</small>':''}</td><td>${x.slot}</td><td>${x.slot=='hlavní'?esc(x.meat=='?'?'?':x.meat):''}</td><td>${x.g||''}</td><td><b>${x.c1}×</b></td><td><b>${x.c3}×</b></td><td>${x.c}×</td><td>${x.added?'':x.wk+'×'}</td><td>${x.added?'':(x.we4||0)+'×'}</td><td>${x.added?'':(x.sv4||0)+'×'}</td><td style="font-size:12px">${esc(dowTxt(x))}</td><td>${x.prio?'★'.repeat(x.prio)+'<span style="color:#bbb">'+'★'.repeat(5-x.prio)+'</span>':'<span class="mu">auto</span>'}</td><td>${x.last||''}</td><td style="white-space:nowrap"><button data-a="f" data-k="${esc(x.key)}" title="Oblíbené" style="${x.fav?'color:#e0a800;font-size:1.25em;line-height:1;border-color:#e0a800;background:#fff8dc':''}">${x.fav?'★':'☆'}</button> <button data-a="e" data-k="${esc(x.key)}">✎</button> <button data-a="d" data-k="${esc(x.key)}">✖</button></td></tr>`).join('')+'</table>'+(L.length>lim?`<p class="mu">Zobrazeno prvních ${lim}. Zpřesněte hledání.</p>`:'');
+ document.getElementById('jTbl').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="text-align:left;background:#f4e9e4">'+JCOLS.map(([k,t],i)=>`<th data-sk="${k}" title="Kliknutím seřadíte (znovu = opačně)" style="cursor:pointer;user-select:none;white-space:nowrap${i==0?';padding:5px':''}">${t}${jSort&&jSort.k==k?(jSort.d>0?' ▲':' ▼'):''}</th>`).join('')+`<th data-sk="fav" title="Kliknutím seřadíte oblíbená / neoblíbená (znovu = opačně)" style="cursor:pointer;user-select:none;white-space:nowrap"><span style="color:#e0a800">★</span> Oblíbené${jSort&&jSort.k=='fav'?(jSort.d>0?' ▲':' ▼'):''}</th><th data-sk="sl" title="Kliknutím seřadíte: nejdřív jídla se známým složením (zlatá tečka), znovu = nejdřív neznámá (šedá)" style="cursor:pointer;user-select:none;white-space:nowrap"><span style="color:#e0a800">●</span> Složení${jSort&&jSort.k=='sl'?(jSort.d>0?' ▲':' ▼'):''}</th></tr>`+
+  show.map(x=>`<tr data-rk="${esc(x.key)}" style="border-top:1px solid #eee;cursor:pointer;${jSels.has(x.key)?'background:#fff2c9;outline:2px solid #e0a800;outline-offset:-2px':''}"><td style="padding:4px 5px">${x.fav?'⭐ ':''}${esc(x.n)}${x.added?' <small style="color:#2e7d32">(nové)</small>':''}${x.only?' <small style="color:#777">('+(x.only=='wd'?'jen všední':'jen víkend')+')</small>':''}</td><td>${x.slot}</td><td>${x.slot=='hlavní'?esc(x.meat=='?'?'?':x.meat):''}</td><td>${x.g||''}</td><td><b>${x.c1}×</b></td><td><b>${x.c3}×</b></td><td>${x.c}×</td><td>${x.added?'':x.wk+'×'}</td><td>${x.added?'':(x.we4||0)+'×'}</td><td>${x.added?'':(x.sv4||0)+'×'}</td><td style="font-size:12px">${esc(dowTxt(x))}</td><td>${x.prio?'★'.repeat(x.prio)+'<span style="color:#bbb">'+'★'.repeat(5-x.prio)+'</span>':'<span class="mu">auto</span>'}</td><td>${x.last||''}</td><td style="white-space:nowrap"><button data-a="f" data-k="${esc(x.key)}" title="Oblíbené" style="${x.fav?'color:#e0a800;font-size:1.25em;line-height:1;border-color:#e0a800;background:#fff8dc':''}">${x.fav?'★':'☆'}</button> <button data-a="e" data-k="${esc(x.key)}">✎</button> <button data-a="d" data-k="${esc(x.key)}">✖</button></td>${slozCell(x)}</tr>`).join('')+'</table>'+(L.length>lim?`<p class="mu">Zobrazeno prvních ${lim}. Zpřesněte hledání.</p>`:'');
  const dl=Object.entries(DISHES.del);
  {const n=jSels.size,mb=document.getElementById('jMrgB'),cb=document.getElementById('jClrB');mb.style.display=n>=2?'':'none';mb.textContent='🔗 Sloučit ('+n+')';cb.style.display=n>=1?'':'none'}
  document.getElementById('jDelB').textContent='🗑 Smazaná jídla ('+dl.length+')';
@@ -686,7 +792,7 @@ function jSave(){const n=document.getElementById('fN').value.trim().replace(/\s+
  else if(n!==jEdit.n){DISHES.edit[jEdit.key]={n}}
  DISHES.ovr[nk]=attrs;saveDishes();document.getElementById('jForm').style.display='none';jEdit=null;renderDishes()}
 document.getElementById('jAdd').onclick=()=>jForm(null);
-document.getElementById('jTbl').addEventListener('click',e=>{if(e.target.closest('button,input,select,a'))return;const tr=e.target.closest('tr[data-rk]');if(tr){const k=tr.dataset.rk;if(jSels.has(k)){if(jSels.size==1){const x=dishAll().find(y=>y.key===k);if(x){jForm(x);const f=document.getElementById('jForm');if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest'})}}else{jSels.delete(k);renderDishes()}}else{jSels.add(k);renderDishes()}return}const th=e.target.closest('th[data-sk]');if(!th)return;const k=th.dataset.sk,num=!['n','slot','meat','last'].includes(k)||k=='last';
+document.getElementById('jTbl').addEventListener('click',e=>{if(e.target.closest('button,input,select,a'))return;{const sc=e.target.closest('td.slz'),r0=sc&&sc.closest('tr[data-rk]');if(r0&&jSels.has(r0.dataset.rk)&&jSels.size==1){const k0=r0.dataset.rk;if(jDet.has(k0))jDet.delete(k0);else jDet.add(k0);renderDishes();return}}const tr=e.target.closest('tr[data-rk]');if(tr){const k=tr.dataset.rk;if(jSels.has(k)){if(jSels.size==1){const x=dishAll().find(y=>y.key===k);if(x){jForm(x);const f=document.getElementById('jForm');if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest'})}}else{jSels.delete(k);renderDishes()}}else{jSels.add(k);renderDishes()}return}const th=e.target.closest('th[data-sk]');if(!th)return;const k=th.dataset.sk,num=!['n','slot','meat','last'].includes(k)||k=='last';
  jSort=(jSort&&jSort.k==k)?{k,d:-jSort.d}:{k,d:(k=='n'||k=='slot'||k=='meat')?1:-1};renderDishes()});
 document.getElementById('jS').addEventListener('change',()=>{jSort=null;renderDishes()});
 function top20(){const L=dishAll().filter(x=>!x.added&&x.c3>0);const G={};
@@ -839,7 +945,7 @@ async function saveToDataFolder(){
   const fh=await md.getFileHandle(fname,{create:true}),w=await fh.createWritable();
   await w.write(JSON.stringify({maestro:'jidelnicek',ym:cur.ym,name:v.name,final:v.final,saved:n.toISOString(),days:v.days},null,1));await w.close();
   const L=await listVers(cur.ym);for(const o of L.slice(KEEP_VERS)){try{await md.removeEntry(o.name)}catch(e){}}
-  toastMsg('Uloženo do složky: '+cur.ym+' · '+Math.min(L.length,KEEP_VERS)+' z max. '+KEEP_VERS+' verzí')}
+  savedVid=cur.vid;toastMsg('Uloženo do složky: '+cur.ym+' · '+Math.min(L.length,KEEP_VERS)+' z max. '+KEEP_VERS+' verzí')}
  catch(e){toastMsg('Uložení se nepodařilo: '+(e&&e.message||e),true)}}
 document.getElementById('bSave').onclick=()=>saveToDataFolder();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&String(e.key).toLowerCase()==='s'){const v1=document.getElementById('view1');if(v1&&v1.style.display!=='none'){e.preventDefault();saveToDataFolder()}}});
@@ -889,7 +995,34 @@ document.getElementById('hVars').onclick=e=>{const c=e.target.closest('.vchip');
 document.getElementById('hPrint').onclick=()=>{if(!H.ym)return;location.href='tisk-jidelnicku.html?ym='+H.ym+'&v='+(H.vid||'hist')};
 document.getElementById('hEdit').onclick=()=>{if(!H.ym)return;const [y,m]=H.ym.split('-').map(Number);yr.value=y;monSel.value=m-1;showTab('tN');loadMonth(H.vid||'')};
 
-loadMonth();showTab('tH');
+loadMonth();
+/* ===== nové uspořádání: 4 sekce nahoře + podzáložky ===== */
+const SEC={tN:'jidelnicek',tH:'jidelnicek',tJ:'jidla',tR:'jidla',tD:'data'};
+const SUB={jidelnicek:[['tN','Měsíc a úpravy'],['tH','📚 Přehled minulých let']],jidla:[['tJ','Seznam jídel'],['tR','Pravidla z historie']],data:[]};
+function setHH(){const w=document.getElementById('topwrap');if(w)document.documentElement.style.setProperty('--hh',w.offsetHeight+'px')}
+function updateNav(id){const sec=SEC[id];document.querySelectorAll('header.top .nav a[data-sec]').forEach(a=>a.classList.toggle('cur',a.dataset.sec===sec));
+ const sb=document.getElementById('subbar'),L=SUB[sec]||[];sb.innerHTML=L.map(([t,l])=>'<button data-t="'+t+'" class="'+(t==id?'on':'')+'">'+l+'</button>').join('');sb.style.display=L.length?'':'none';setHH()}
+document.getElementById('subbar').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)showTab(b.dataset.t)});
+const _showTab=showTab;showTab=function(id){_showTab(id);updateNav(id)};
+function applyHash(){const m={jidelnicek:'tN',jidla:'tJ',data:'tD',historie:'tH',pravidla:'tR'};showTab(m[location.hash.slice(1)]||'tN')}
+window.addEventListener('hashchange',applyHash);window.addEventListener('resize',setHH);
+let savedVid=null;
+function updSteps(){const el=document.getElementById('steps');if(!el)return;const v=cur&&store[cur.ym]&&store[cur.ym].find(x=>x.id===cur.vid);
+ const S=[['Vygenerovat',!!cur],['Upravit jídla',!!cur],['Označit jako finální',!!(v&&v.final)],['Uložit do složky',!!(cur&&savedVid===cur.vid)],['Tisk / Word',false]];
+ el.innerHTML=S.map(([l,ok])=>'<span style="color:'+(ok?'#2e7d32':'#777')+'">'+(ok?'✓ ':'')+l+'</span>').join(' › ')}
+setInterval(updSteps,700);
+function renderMonList(){const el=document.getElementById('monList');if(!el)return;
+ const set=new Set(Object.keys(store).filter(k=>(store[k]||[]).length));HIST.forEach(d=>set.add(d.date.slice(0,7)));
+ const L=[...set].sort().reverse(),curYm=cur&&cur.ym;let html='',yr0=null;
+ for(const ym of L){const [y,m]=ym.split('-').map(Number);if(y!==yr0){yr0=y;html+='<h4>'+y+'</h4>'}
+  const vs=store[ym]||[],f=vs.find(v=>v.final),tag=f?'★':vs.length?'✎':'';
+  html+='<a data-ym="'+ym+'" class="'+(ym===curYm?'on':'')+'" title="'+(f?'finální':vs.length?'rozpracováno':'původní z Wordu')+'"><span>'+MN[m-1]+'</span><small>'+tag+'</small></a>'}
+ el.innerHTML='<h4 style="margin-top:2px">Jídelníčky</h4>'+html;
+ const on=el.querySelector('a.on');if(on&&el._last!==curYm){on.scrollIntoView({block:'nearest'});el._last=curYm}}
+document.getElementById('monList').addEventListener('click',e=>{const a=e.target.closest('a[data-ym]');if(!a)return;const [y,m]=a.dataset.ym.split('-').map(Number);
+ yr.value=y;monSel.value=m-1;const vs=store[a.dataset.ym]||[],p=vs.find(v=>v.final)||vs[0];loadMonth(p?p.id:'');refreshVarUI();nPreview()});
+const _refreshVarUI=refreshVarUI;refreshVarUI=function(){_refreshVarUI();renderMonList()};
+applyHash();
 
 </script>
 </body>
