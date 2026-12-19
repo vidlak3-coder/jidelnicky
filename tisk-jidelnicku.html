@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Maestro – tisk jídelníčku</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#222;--mut:#777;--acc:#9b2d20;--acc2:#f4e9e4;--line:#ddd;--ok:#2e7d32;--bad:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f4f2}
+header.top{background:var(--acc);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:20px;font-weight:600;letter-spacing:.5px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input,button,textarea{font:inherit}
+select,input[type=number]{padding:6px 8px;border:1px solid #ccc;border-radius:6px}
+button{padding:7px 14px;border:0;border-radius:6px;background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
+button:hover{background:var(--acc2)}
+button.pri{background:#fff;color:var(--acc)}
+main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
+.tabs{display:flex;gap:4px;margin:10px 0}
+.tabs button{background:#e9e4e0;color:#555}
+.tabs button.on{background:var(--acc);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:10px 0}
+.nav{display:flex;gap:14px;align-items:center}header.top a.home{font-size:inherit;opacity:1;margin:0}header.top a{color:#fff;text-decoration:none;opacity:.9;font-size:14px}header.top a:hover{opacity:1;text-decoration:underline}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;background:#ddd;color:#000}
+header{padding:10px 20px;background:#fff}
+@page{size:A4 landscape;margin:0}
+.lbl{font:bold 13px Arial;padding:8px 20px}.sheet{width:297mm;height:210mm;background:#fff;margin:0 auto 14px;position:relative;overflow:hidden}
+@media print{body{background:#fff}header,.lbl{display:none}.sheet{margin:0;page-break-after:always;break-after:page}}
+.pg{position:absolute;inset:var(--my,9mm) var(--mx,10mm);display:flex;gap:7mm}
+.col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.lc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;gap:5mm;border-right:.3mm dashed #bbb;padding-right:7mm}
+.rc{flex:1;min-width:0;height:100%;overflow:hidden}
+.pz{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;justify-content:flex-start;gap:2.2mm;font-size:9pt}
+.day{padding:.6mm 1mm}.day.red{background:#ececec}
+.dhead{display:flex;align-items:baseline;gap:2.5mm;margin-bottom:.3mm}
+.dn{font-weight:bold;font-style:italic;font-size:1.1em;white-space:nowrap}.day.red .dn,.day.red .soup b{color:#d00000}
+.hl{font-style:normal;font-size:.7em;background:#d00000;color:#fff;padding:0 1mm;border-radius:.6mm;margin-left:1mm}
+.soup{font-size:.95em}
+.dish{display:flex;align-items:flex-start;gap:1.2mm;line-height:1.15;margin-top:.25mm}.dish .t{flex:1}.pr{white-space:nowrap}
+.bx{display:inline-block;width:4.6mm;height:4.6mm;border:.45mm solid #000;background:#fff;flex:none;position:relative;top:.3mm}
+.bx u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8pt;text-decoration:none;font-weight:bold;font-style:normal;color:#c8c8c8}
+.dish .bx{margin-right:1.6mm;opacity:.5}.bx.s{width:3.2mm;height:3.2mm}.bx.big{width:6mm;height:6mm}
+.cov{height:100%;display:flex;flex-direction:column;justify-content:flex-start;gap:3mm;position:relative;overflow:hidden}
+.hd{width:100%;border-collapse:collapse;table-layout:fixed;font-family:Arial,sans-serif}.hd td{border:.4mm solid #000;padding:1.5mm 2mm;text-align:center;vertical-align:middle;font-size:3.6mm}.hd .hm{height:16mm;width:45%;font-weight:bold;font-size:7.4mm}.hd .hp{height:26mm;vertical-align:top;text-align:left}.hd .hn{vertical-align:top;text-align:left}
+.brand{font:italic bold 31mm Georgia,serif;color:var(--ac);line-height:1;text-align:right}.sub{font-size:5mm;letter-spacing:1mm;text-transform:uppercase;color:#555;text-align:right}
+.art{position:absolute;right:0;top:0;width:34mm}
+.mt{font-size:6.5mm;border-top:.5mm solid var(--ac);border-bottom:.5mm solid var(--ac);padding:2mm 0;text-align:right}.mt b{display:block;font-size:2.2em;line-height:1.1}.mt b{color:var(--ac)}
+.lc .scb{flex-direction:row;flex-wrap:wrap;gap:2mm 9mm}.sc{border:.5mm solid #000;padding:2.5mm}.sct{font-weight:bold;font-size:4.6mm;margin-bottom:2mm}.scb{display:flex;flex-direction:column;gap:2mm;font-size:5mm}.scb span{display:flex;align-items:center;gap:2.5mm}
+.form{display:flex;flex-wrap:wrap;gap:0 6mm}.ln{width:100%;border-bottom:.35mm solid #000;height:10mm;font-size:3.2mm;color:#555;display:flex;align-items:flex-end}.ln.half{width:calc(50% - 3mm)}
+.art2{flex:1;min-height:0;position:relative;overflow:hidden}.art2 img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%}
+.info{margin-top:auto;font-size:5.6mm;line-height:1.35}.info .big{font-weight:bold;font-size:7mm;color:var(--ac)}.info .tel{font-size:19.6mm;line-height:1.1;font-weight:bold}.note{font-size:4.8mm;color:#555}
+.fit{font-weight:normal;font-size:12px;color:#2e7d32}
+body{background:#e6e6e6}
+.ctl{max-width:1250px;margin:10px auto;padding:0 20px}.ctl .card{margin:8px 0}.ctl .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.ctl button.pri{background:var(--acc);color:#fff}.ctl button.sec{background:#e9e4e0;color:#444}
+#pvw{max-width:1250px;margin:0 auto;padding:0 20px 40px}#pv{width:100%;overflow:hidden;position:relative;background:#cfcfcf}#pvIn{transform-origin:0 0;position:absolute;left:0;top:0}
+#printArea{display:none}
+#pvIn .sheet{margin:0 0 6mm 0}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{background:#fff}
+ header.top,.ctl,#pvw{display:none!important}
+ #printArea{display:block}#printArea .sheet{margin:0;page-break-after:always;break-after:page}
+ #printArea .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><h1><a class="home" href="denni-menu.html" title="Denní menu (hlavní stránka)">🍽️ Maestro – tisk jídelníčku</a></h1><div class="nav"><a href="jidelnicky.html">Jídelníčky</a><a href="denni-menu.html">Denní menu</a><a style="font-weight:700;border-bottom:2px solid #fff">Tisk jídelníčku</a></div></header>
+<div class="ctl"><div class="card"><div class="row2"><b>Měsíc:</b><select id="mon"></select><input id="yr" type="number" style="width:84px"><b style="margin-left:14px">Varianta:</b><select id="varSel"></select><b style="margin-left:14px">Verze (okraje):</b><select id="ver"></select></div><div class="row2"><button class="pri" id="bPrint1">🖨️ Tisk vybrané verze</button><button class="sec" id="bPrintAll">🖨️ Zkušební tisk všech 5 verzí (10 listů)</button><span id="info" class="mu"></span></div><p class="mu">Strana 1 (vnitřek): dny 1–24 ve třech sloupcích. Strana 2 (vnějšek): vlevo titulka s polévkami, jménem, adresou a telefonem, vpravo zbývající dny. Tisk: A4 na šířku, oboustranně, měřítko 100 %, okraje „žádné“ a zapnuté „Grafika na pozadí“. Čím menší okraj, tím větší písmo – zkuste, co vaše tiskárna ještě vytiskne.</p></div></div>
+<div id="pvw"><div id="pv"><div id="pvIn"></div></div></div>
+<div id="printArea"></div>
+<script src="boot.js" data-libs="kod.js"></script>
+<script type="text/x-maestro">
+
+const VER=[['1 – okraje 10 mm (originál)','10mm','9mm'],['2 – okraje 7 mm','7mm','7mm'],['3 – okraje 4 mm (doporučeno)','4mm','4mm'],['4 – okraje 3 mm','3mm','3mm'],['5 – okraje 1,5 mm (skoro ke kraji)','1.5mm','1.5mm']];
+const wdz=['Ne','Po','Út','St','Čt','Pá','So'];
+function dayH(d){const dt=pd(d.date),wd=dt.getDay(),we=wd==0||wd==6,hol=holiday(d.date);
+ let head=wdz[wd]+' '+dt.getDate()+'. '+(dt.getMonth()+1)+'.';const cls='day'+((we||hol)?' red':'');if(we||hol)head=head.toUpperCase();
+ if(hol)head+=' <em class="hl">SVÁTEK</em>';
+ if(d.closed)return`<div class="${cls}"><div class="dhead"><span class="dn">${head}</span><span class="soup">Zavřeno</span></div></div>`;
+ const soup=d.soup?(typeof d.soup=='string'?d.soup:d.soup.n):'';
+ let o=`<div class="${cls}"><div class="dhead"><span class="dn">${head}</span><span class="soup"><i class="bx s"></i> Polévka: <b>${esc(soup)}</b></span></div>`;
+ d.items.forEach((it,k)=>{o+=`<div class="dish"><i class="bx"><u>${'ABCDEF'[k]||''}</u></i><span class="t">${esc(it.n)}</span><b class="pr">${it.p??''},-</b></div>`});return o+'</div>'}
+const FORM='<div class="form"><div class="ln"><span>Jméno a příjmení</span></div><div class="ln"><span>Adresa (ulice, číslo, obec)</span></div><div class="ln"><span>Telefon</span></div></div>';
+const SC='<div class="sc"><div class="sct">Polévky – zatrhněte jednu možnost:</div><div class="scb"><span><i class="bx big"></i> ANO, každý den</span><span><i class="bx big"></i> NE, žádné</span><span><i class="bx big"></i> Zatrhnu sám u dnů</span></div></div>';
+function cover(ym){const [y,m]=ym.split('-').map(Number);
+ return'<div class="cov"><table class="hd"><tr><td class="hm">'+MN[m-1].charAt(0).toUpperCase()+MN[m-1].slice(1)+' '+y+'</td><td class="hn" rowspan="2">JMÉNO, ADRESA ZÁKAZNÍKA:</td></tr><tr><td class="hp">TELEFON ZÁKAZNÍKA:</td></tr></table>'+
+ '<div><div class="brand">Maestro</div><div class="sub">Restaurace &amp; pizzerie</div></div>'+
+ '<div class="art2"><img src="'+IMG_CHEF+'"></div>'+
+ '<div class="info"><div class="big">Rozvoz jídel denně!</div><div>Objednávky od 10.00 · rozvozy od 11.00</div><div class="tel">☎ 603 830 262</div><div>www.maestro-restaurant.cz · Nádražní 820, Štramberk</div><div class="note">Cena bez polévky je o 10 Kč nižší.</div></div></div>'}
+function variants(ym){const o=(store[ym]||[]).map(v=>({id:v.id,label:(v.final?'★ ':'')+v.name,days:v.days,final:v.final}));const h=HIST.filter(d=>d.date.startsWith(ym));if(h.length)o.push({id:'hist',label:'původní (Word)',days:h});return o}
+let VID=new URLSearchParams(location.search).get('v')||'';
+function fillVar(){const ym=ymNow(),vs=variants(ym);varSel.innerHTML=vs.map(v=>`<option value="${v.id}">${esc(v.label)}</option>`).join('');
+ if(!vs.some(v=>v.id===VID))VID=(vs.find(v=>v.final)||vs[0]||{}).id||'';varSel.value=VID}
+function monthDays(ym){const vs=variants(ym);const v=vs.find(x=>x.id===VID)||vs.find(x=>x.final)||vs[0];return v?v.days:[]}
+function sheets(ym,v){const days=monthDays(ym);if(!days.length)return'';const D=days.map(dayH);const st='style="--ac:#1f3a5f;--mx:'+VER[v][1]+';--my:'+VER[v][2]+'"';
+ const grid=[0,1,2].map(c=>'<div class="col">'+D.slice(c*8,(c+1)*8).join('')+'</div>').join('');
+ return'<div class="sheet" '+st+'><div class="pg">'+grid+'</div></div><div class="sheet" '+st+'><div class="pg"><div class="lc"><div class="pz">'+D.slice(24).join('')+'</div>'+SC+'</div><div class="rc">'+cover(ym)+'</div></div></div>'}
+function fitAll(root){root.querySelectorAll('.sheet').forEach(sh=>{const zs=[...sh.querySelectorAll('.col,.pz')],cv=sh.querySelector('.cov');
+ const ok=()=>zs.every(e=>e.scrollHeight<=e.clientHeight+1)&&(!cv||cv.scrollHeight<=cv.clientHeight+1);const set=k=>zs.forEach(e=>e.style.fontSize=(9*k)+'pt');
+ let lo=.6,hi=2.6;for(let n=0;n<16;n++){const m=(lo+hi)/2;set(m);if(ok())lo=m;else hi=m}set(lo);sh.dataset.pt=(9*lo).toFixed(1)});{const shs=[...root.querySelectorAll('.sheet')];if(shs.length>1){const pt0=parseFloat(shs[0].dataset.pt);for(const sh of shs.slice(1)){const pz=sh.querySelector('.pz');if(!pz||!pt0)continue;const prev=pz.style.fontSize;pz.style.fontSize=pt0+'pt';if(pz.scrollHeight<=pz.clientHeight+1)sh.dataset.pt=pt0.toFixed(1);else pz.style.fontSize=prev}}}}
+const varSel=document.getElementById('varSel');const monSel=document.getElementById('mon'),yr=document.getElementById('yr'),ver=document.getElementById('ver');
+MN.forEach((n,i)=>monSel.add(new Option(n,i)));VER.forEach((v,i)=>ver.add(new Option(v[0],i)));
+const q=new URLSearchParams(location.search).get('ym');const now=new Date(),nx=new Date(now.getFullYear(),now.getMonth()+1,1);
+let y0=nx.getFullYear(),m0=nx.getMonth();if(q&&/^\d{4}-\d{2}$/.test(q)){y0=+q.slice(0,4);m0=+q.slice(5)-1}
+if(!q&&!variants(y0+'-'+String(m0+1).padStart(2,'0')).length){y0=now.getFullYear();m0=now.getMonth()}
+yr.value=y0;monSel.value=m0;ver.value=localStorage.getItem('maestro_tiskver')||'2';
+const ymNow=()=>yr.value+'-'+String(+monSel.value+1).padStart(2,'0');
+function preview(){fillVar();localStorage.setItem('maestro_tiskver',ver.value);const pv=document.getElementById('pv'),inn=document.getElementById('pvIn');
+ const h=sheets(ymNow(),+ver.value);if(!h){inn.innerHTML='';pv.style.height='80px';document.getElementById('info').textContent='Tento měsíc zatím není vygenerovaný ani v historii. Vygenerujte ho na stránce Jídelníčky.';return}
+ inn.innerHTML=h;const mm=3.7795,w=297*mm;inn.style.width=w+'px';const k=Math.min(1,pv.clientWidth/w);inn.style.transform='scale('+k+')';fitAll(inn);
+ pv.style.height=(inn.offsetHeight*k)+'px';const pts=[...inn.querySelectorAll('.sheet')].map(s=>s.dataset.pt.replace('.',','));
+ document.getElementById('info').textContent='Písmo asi '+pts[0]+' b. (strana 1) a '+pts[1]+' b. (strana 2).'}
+function doPrintHtml(h){if(!h){alert('Tento měsíc zatím není vygenerovaný.');return}const pa=document.getElementById('printArea');pa.innerHTML=h;pa.style.display='block';fitAll(pa);pa.style.display='';setTimeout(()=>window.print(),100)}
+document.getElementById('bPrint1').onclick=()=>doPrintHtml(sheets(ymNow(),+ver.value));
+document.getElementById('bPrintAll').onclick=()=>doPrintHtml(VER.map((v,i)=>sheets(ymNow(),i)).join(''));
+varSel.onchange=()=>{VID=varSel.value;preview()};monSel.onchange=yr.onchange=()=>{VID='';preview()};ver.onchange=preview;window.addEventListener('resize',preview);preview();
+
+</script>
+</body>
+</html>

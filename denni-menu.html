@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Maestro – denní menu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#222;--mut:#777;--acc:#9b2d20;--acc2:#f4e9e4;--line:#ddd;--ok:#2e7d32;--bad:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f4f2}
+header.top{background:var(--acc);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:20px;font-weight:600;letter-spacing:.5px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input,button,textarea{font:inherit}
+select,input[type=number]{padding:6px 8px;border:1px solid #ccc;border-radius:6px}
+button{padding:7px 14px;border:0;border-radius:6px;background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
+button:hover{background:var(--acc2)}
+button.pri{background:#fff;color:var(--acc)}
+main{max-width:1250px;margin:0 auto;padding:14px 20px 60px}
+.tabs{display:flex;gap:4px;margin:10px 0}
+.tabs button{background:#e9e4e0;color:#555}
+.tabs button.on{background:var(--acc);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:10px 0}
+.nav{display:flex;gap:14px;align-items:center}header.top a.home{font-size:inherit;opacity:1;margin:0}header.top a{color:#fff;text-decoration:none;opacity:.9;font-size:14px}header.top a:hover{opacity:1;text-decoration:underline}
+#dmSug{position:fixed;z-index:50;background:#fff;border:1px solid #bbb;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.2);max-height:320px;overflow:auto;display:none;min-width:320px}
+#dmSug div{padding:6px 10px;cursor:pointer;border-top:1px solid #eee;font-size:14px}#dmSug div:first-child{border-top:0}#dmSug div.on,#dmSug div:hover{background:#e6e6e6}#dmSug small{float:right;margin-left:14px;color:#888;font-size:11px}
+#printArea{display:none}
+#view4 .dm-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dmr{display:flex;gap:6px;margin:4px 0;align-items:center}.dmr b{width:70px;flex:none}.dmr input{padding:6px;font-size:15px;min-width:0}.dmr .n{flex:1}.dmr .g{width:60px}.dmr .p{width:64px}
+.dmgrid{display:grid;grid-template-columns:minmax(420px,1fr) minmax(420px,1fr);gap:12px;align-items:start}@media(max-width:1000px){.dmgrid{grid-template-columns:1fr}}
+#dmDes button,#pvA,#pvB{background:#e9e4e0;color:#444}#dmDes button.on,#pvA.on,#pvB.on{background:var(--acc);color:#fff}
+#dmPv{width:100%;overflow:hidden;background:#d9d9d9;position:relative}#dmPvIn{transform-origin:0 0;position:absolute;left:0;top:0}
+.dsheet{width:210mm;height:297mm;display:flex;flex-direction:column;background:#fff;page-break-after:always;overflow:hidden}.dsheet .dm.card{flex:1;min-height:0;border-bottom:.3mm dashed #888}.dsheet .dm.card:last-child{border-bottom:0}
+.dm{-webkit-print-color-adjust:exact;print-color-adjust:exact;--c:#000;--fs:22pt;box-sizing:border-box;background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.dm.poster{width:297mm;height:210mm;padding:12mm 16mm}.dm.card{padding:4mm 10mm}
+.dm .ls{flex:1;display:flex;flex-direction:column;justify-content:space-around;font-size:var(--fs);min-height:0}
+.dm .l{display:flex;align-items:baseline;gap:.5em;line-height:1.15}.dm .k{flex:none}.dm .no{font-size:.6em;color:#777;flex:none}.dm .t{flex:1}.dm .t small{font-size:.75em}.dm .pr{flex:none;font-weight:bold;white-space:nowrap}.dm .mid{display:none}
+.dm .hd{text-align:center}.dm .br{display:block;line-height:1.05}.dm .ttl{text-align:center}.dm .dt{font-weight:bold;text-align:center}.dm .sp{text-align:center}.dm .sp i{font-style:normal;margin-right:.4em}.dm .ft{text-align:center;font-size:.8em}
+.dm.poster .br{font-size:44pt}.dm.poster .loc{font-size:26pt}.dm.poster .ttl{font-size:26pt}.dm.poster .dt{font-size:30pt}.dm.poster .sp{font-size:28pt;margin-bottom:3mm}.dm.poster .ft{font-size:16pt}
+.dm.card .br{font-size:15pt;display:inline}.dm.card .loc{font-size:15pt}.dm.card .ttl{display:none}.dm.card .dt{font-size:16pt}.dm.card .sp{font-size:15pt;margin-bottom:1mm}.dm.card .ft{display:none}
+/* Vzhledy (6) – přesně podle návrhu */
+.poster{aspect-ratio:297/210;width:100%;position:relative;overflow:hidden}
+.in{position:absolute;inset:7cqw 8cqw;display:flex;flex-direction:column}
+.rest{font-size:calc(2.2 * var(--s) * 1cqw);letter-spacing:calc(.5 * var(--s) * 1cqw);text-transform:uppercase}.h{font-size:calc(7 * var(--s) * 1cqw);line-height:1.05}.date{font-size:calc(2.6 * var(--s) * 1cqw);margin-top:calc(1 * var(--s) * 1cqw)}
+.soup{font-size:calc(3.4 * var(--s) * 1cqw);margin:calc(4 * var(--s) * 1cqw) 0 calc(2.5 * var(--s) * 1cqw)}.soup span{text-transform:uppercase;font-size:calc(2 * var(--s) * 1cqw);letter-spacing:calc(.4 * var(--s) * 1cqw);margin-right:calc(1.5 * var(--s) * 1cqw)}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.r{display:grid;grid-template-columns:calc(3 * var(--s) * 1cqw) calc(8 * var(--s) * 1cqw) 1fr auto;align-items:baseline;gap:calc(1.5 * var(--s) * 1cqw);font-size:calc(3.5 * var(--s) * 1cqw)}.r .p{font-weight:600;white-space:nowrap}
+.w{background:#fff;color:#111;font-family:"Segoe UI",Helvetica,Arial,sans-serif}.w .top{border-bottom:calc(.25 * var(--s) * 1cqw) solid #111;padding-bottom:calc(3 * var(--s) * 1cqw)}.w .h{font-weight:300;letter-spacing:calc(-.1 * var(--s) * 1cqw)}.w .rest,.w .date,.w .l,.w .g{color:#777}
+.c{background:#fff;color:#1b1b1b;font-family:"Segoe UI",Helvetica,Arial,sans-serif}.c .h{font-weight:700;color:#b3261e}.c .top{border-left:calc(1.2 * var(--s) * 1cqw) solid #b3261e;padding-left:calc(3 * var(--s) * 1cqw)}.c .l{color:#b3261e;font-weight:700}.c .p{color:#b3261e}.c .soup span{color:#b3261e}
+.s{background:#fbfaf7;color:#222;font-family:Georgia,"Times New Roman",serif}.s .top{text-align:center}.s .h{font-style:italic;font-weight:400;font-size:calc(6.5 * var(--s) * 1cqw)}.s .top:after{content:"";display:block;width:calc(12 * var(--s) * 1cqw);border-top:calc(.25 * var(--s) * 1cqw) solid #222;margin:calc(2.5 * var(--s) * 1cqw) auto 0}.s .soup{text-align:center}.s .r{font-size:calc(3.4 * var(--s) * 1cqw)}.s .l{font-style:italic}
+.l6{background:#fff;color:#1a1a1a;font-family:"Segoe UI",Helvetica,Arial,sans-serif}.l6 .top{text-align:center}.l6 .h{font-weight:600;font-size:calc(6.2 * var(--s) * 1cqw);letter-spacing:calc(.3 * var(--s) * 1cqw)}.l6 .rest,.l6 .date{color:#666}.l6 .soup{text-align:center;border-top:calc(.2 * var(--s) * 1cqw) solid #bbb;border-bottom:calc(.2 * var(--s) * 1cqw) solid #bbb;padding:calc(2 * var(--s) * 1cqw) 0;margin:calc(3 * var(--s) * 1cqw) 0 0}
+.l6 .rows{justify-content:flex-start}.l6 .r{padding:calc(2.4 * var(--s) * 1cqw) 0;border-bottom:calc(.2 * var(--s) * 1cqw) solid #ddd;flex:1;align-items:center}.l6 .l,.l6 .g{color:#888}
+.l7{background:#fff;color:#1a1a1a;font-family:Georgia,"Times New Roman",serif}.l7 .h{font-size:calc(6.2 * var(--s) * 1cqw);font-weight:400}.l7 .rest,.l7 .date{color:#666;font-family:"Segoe UI",Arial,sans-serif}.l7 .top{border-bottom:calc(.2 * var(--s) * 1cqw) solid #1a1a1a;padding-bottom:calc(2.5 * var(--s) * 1cqw)}
+.lead .r{display:flex;align-items:baseline;gap:calc(1.2 * var(--s) * 1cqw)}.lead .r .l{width:calc(3 * var(--s) * 1cqw)}.lead .r .g{width:calc(8 * var(--s) * 1cqw)}.lead .f{flex:1;border-bottom:calc(.3 * var(--s) * 1cqw) dotted #999;transform:translateY(calc(-.6 * var(--s) * 1cqw));min-width:calc(3 * var(--s) * 1cqw)}.lead .r .n{flex:0 1 auto}
+.l8{background:#fff;color:#1a1a1a;font-family:"Segoe UI",Helvetica,Arial,sans-serif}.l8:before{content:"";position:absolute;inset:3.5cqw;border:.3cqw solid #1a1a1a}.l8:after{content:"";position:absolute;inset:4.6cqw;border:.12cqw solid #1a1a1a}.l8 .in{inset:9cqw 11cqw}.l8 .top{text-align:center}.l8 .h{font-family:Georgia,serif;font-weight:400;font-size:calc(6 * var(--s) * 1cqw)}.l8 .rest,.l8 .date{color:#555}.l8 .soup{text-align:center}
+.t9{background:linear-gradient(135deg,#f6ecdc 0%,#fdf9f1 34%,#fff 62%);color:#1b1b1b;font-family:"Segoe UI",Helvetica,Arial,sans-serif}.t9 .h{font-weight:300}.t9 .top{border-bottom:calc(.25 * var(--s) * 1cqw) solid #c9a97a;padding-bottom:calc(3 * var(--s) * 1cqw)}.t9 .l{color:#a07f4f;font-weight:700}.t9 .rest,.t9 .date,.t9 .g{color:#8a7a62}
+.t10{background:linear-gradient(200deg,#fff 40%,#f1f6f2 75%,#e3eee7 100%);color:#1b1b1b;font-family:Georgia,"Times New Roman",serif}.t10 .h{font-weight:400}.t10 .top{border-bottom:calc(.25 * var(--s) * 1cqw) solid #8fae9b;padding-bottom:calc(3 * var(--s) * 1cqw)}.t10 .l{color:#4f7a5f;font-style:italic}.t10 .rest,.t10 .date,.t10 .g{color:#6d8576;font-family:"Segoe UI",Arial,sans-serif}.t10 .p{color:#2f5a40}
+.nd .r .l{opacity:.4} /* písmena A, B, C jen lehce, napůl průhledná */
+.nd{-webkit-print-color-adjust:exact;print-color-adjust:exact;--s:1;overflow:hidden;background:#fff}.nd.poster{width:297mm;height:210mm}.nd.crd{width:210mm;height:74.25mm}
+.nd .wrap{container-type:inline-size;width:100%;position:relative}.nd.crd .wrap{height:100%}.nd.crd .poster{aspect-ratio:auto;height:100%}
+.nd.crd .in{inset:4cqw 6cqw}.nd.crd .l8 .in{inset:7cqw 9cqw}.nd.crd .rest{display:none}.nd.crd .top{display:flex;align-items:baseline;gap:2cqw;flex-wrap:wrap}.nd.crd .date{margin-top:0}
+.nd.crd .c{height:100%}.dsheet .nd.crd{flex:none;border-bottom:.3mm dashed #888;width:210mm;height:74.25mm}.dsheet .nd.crd:last-child{border-bottom:0}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{background:#fff}
+ header.top,main{display:none!important}
+ #printArea{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top"><h1><a class="home" href="denni-menu.html" title="Denní menu (hlavní stránka)">🍽️ Maestro – denní menu</a></h1><div class="nav"><a href="jidelnicky.html">Jídelníčky</a><a style="font-weight:700;border-bottom:2px solid #fff">Denní menu</a><a href="tisk-jidelnicku.html">Tisk jídelníčku</a></div></header>
+<main><div id="view4">
+  <div class="dmgrid"><div class="card"><b>Denní menu (dveře, stoly, Meníčka.cz)</b>
+  <p>Vyberte den. Polévka a jídla A, B, C se načtou z jídelníčku, D, E a další doplňte ručně.</p>
+  <div class="dm-bar"><button id="dmPrev">◀</button><input type="date" id="dmDate"><button id="dmNext">▶</button><button id="dmReload">↺ Načíst z jídelníčku</button></div>
+  <div id="dmForm"></div>
+  <div class="dm-bar" style="margin-top:12px"><b style="align-self:center">Vzhled:</b><span id="dmDes"></span></div>
+    <div class="dm-bar"><button class="pri" id="dmCopy">📋 Zkopírovat text (Meníčka.cz)</button></div><div id="dmMsg" class="mu"></div></div>
+  <div class="card"><div class="dm-bar" style="margin:0 0 8px"><b style="align-self:center">Náhled:</b><button id="pvA" class="on">Plakát na dveře</button><button id="pvB">Lístky na stoly</button><span style="flex:1"></span><button class="pri" id="dmPrint">🖨️ Tisk</button></div><div id="dmPv"><div id="dmPvIn"></div></div></div></div>
+</div></main>
+<div id="printArea"></div>
+<script src="boot.js" data-libs="kod.js"></script>
+<script type="text/x-maestro">
+/* ================= Denní menu ================= */
+const DMK='maestro_daily';let DM=JSON.parse(localStorage.getItem(DMK)||'{}');
+const dmDate=document.getElementById('dmDate');let dmRows=[],dmSoup='';
+function dayOf(s){const ym=s.slice(0,7);const a=(saved[ym]||[]).find(d=>d.date===s);if(a)return a;return HIST.find(d=>d.date===s)||null}
+function dmLoad(force){const s=dmDate.value;if(!s)return;const st=DM[s];
+ if(st&&!force){dmSoup=st.soup;dmRows=st.rows.map(r=>({...r}));}
+ else{const d=dayOf(s);dmSoup='';dmRows=[];if(d&&!d.closed){dmSoup=d.soup?(typeof d.soup=='string'?d.soup:d.soup.n):'';dmRows=d.items.map(i=>({n:i.n,g:i.g||'',p:i.p||''}))}
+  while(dmRows.length<5)dmRows.push({n:'',g:'',p:''})}
+ dmRender()}
+function dmRender(){const f=document.getElementById('dmForm');
+ f.innerHTML=`<div class="dmr"><b>Polévka</b><input class="n" id="dmS" value="${esc(dmSoup)}"></div>`+dmRows.map((r,i)=>`<div class="dmr"><b>${'ABCDEFGH'[i]}</b><input class="g" data-i="${i}" data-k="g" placeholder="g" value="${esc(String(r.g))}"><input class="n" data-i="${i}" data-k="n" placeholder="název jídla" value="${esc(r.n)}"><input class="p" data-i="${i}" data-k="p" placeholder="Kč" value="${esc(String(r.p))}"></div>`).join('')+`<button id="dmAdd">+ přidat řádek</button>`;dmPrev();
+ f.oninput=e=>{const t=e.target;if(t.id==='dmS')dmSoup=t.value;else if(t.dataset.i!=null)dmRows[+t.dataset.i][t.dataset.k]=t.value;DM[dmDate.value]={soup:dmSoup,rows:dmRows};localStorage.setItem(DMK,JSON.stringify(DM));dmPrev()};
+ document.getElementById('dmAdd').onclick=()=>{dmRows.push({n:'',g:'',p:''});dmRender()}}
+function dmLines(){const rows=dmRows.filter(r=>r.n.trim());return rows.map((r,i)=>({k:'ABCDEFGH'[i],no:'('+(i+1)+')',g:String(r.g).trim(),n:r.n.trim(),p:String(r.p).trim()}))}
+function dmTitle(){const d=pd(dmDate.value);return DN[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()}
+const DES=[['Čistá bílá','w'],['Tenké linky','l6'],['Tečkované vodítko','l7'],['Rámeček','l8'],['Krémový přechod','t9'],['Šalvějový přechod','t10']];
+let dmDes=+localStorage.getItem('maestro_dmdes')||0,dmPv='A';if(!(dmDes>=0&&dmDes<DES.length))dmDes=0;
+const dmL=l=>`<div class="l"><span class="k">${l.k}</span><span class="t">${l.g?`<small>${esc(l.g)}${/\d$/.test(l.g)?' g':''}</small> `:''}${esc(l.n)}</span><span class="mid"></span><span class="pr">${l.p?esc(l.p)+',-':''}</span></div>`;
+function dmCard(kind){const cls=DES[dmDes][1],lead=cls=='l7';
+ const rows=dmLines().map(l=>`<div class="r"><span class="l">${l.k}</span><span class="g">${l.g?esc(l.g)+(/\d$/.test(l.g)?'g':''):''}</span><span class="n">${esc(l.n)}</span>${lead?'<span class="f"></span>':''}<span class="p">${l.p?esc(l.p)+'&nbsp;Kč':''}</span></div>`).join('');
+ const dt=pd(dmDate.value),WD=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+ const date=WD[dt.getDay()]+' '+dt.getDate()+'. '+(dt.getMonth()+1)+'. '+dt.getFullYear();
+ return`<div class="nd ${kind=='card'?'crd':kind}"><div class="c"><div class="wrap"><div class="poster ${cls}${lead?' lead':''}"><div class="in"><div class="top"><div class="rest">Restaurace Maestro</div><div class="h">Dnešní menu</div><div class="date">${date}</div></div>${dmSoup?`<div class="soup"><span>Polévka</span> ${esc(dmSoup)}</div>`:''}<div class="rows">${rows}</div></div></div></div></div></div>`}
+function dmFit(root){root.querySelectorAll('.nd').forEach(el=>{const inn=el.querySelector('.in');let lo=.15,hi=1.5;
+ for(let n=0;n<14;n++){const m=(lo+hi)/2;el.style.setProperty('--s',m);if(inn.scrollHeight>inn.clientHeight+1||inn.scrollWidth>inn.clientWidth+1)hi=m;else lo=m}
+ el.style.setProperty('--s',lo)})}
+function dmPrev(){const box=document.getElementById('dmPv'),inn=document.getElementById('dmPvIn');
+ const html=dmPv=='A'?dmCard('poster'):`<div class="dsheet">${[0,1,2,3].map(()=>dmCard('card')).join('')}</div>`;
+ inn.innerHTML=html;const mm=3.7795;const w=(dmPv=='A'?297:210)*mm,h=(dmPv=='A'?210:297)*mm;
+ const k=Math.min(1,box.clientWidth/w);inn.style.width=w+'px';inn.style.height=h+'px';inn.style.transform='scale('+k+')';box.style.height=(h*k)+'px';dmFit(inn)}
+function dmDesBtns(){document.getElementById('dmDes').innerHTML=DES.map((d,i)=>`<button data-d="${i}" class="${i==dmDes?'on':''}">${i+1}. ${d[0]}</button>`).join(' ')}
+document.getElementById('dmDes').onclick=e=>{const b=e.target.closest('button');if(!b)return;dmDes=+b.dataset.d;localStorage.setItem('maestro_dmdes',dmDes);dmDesBtns();dmPrev()};
+document.getElementById('pvA').onclick=()=>{dmPv='A';pvA.classList.add('on');pvB.classList.remove('on');dmPrev()};document.getElementById('pvB').onclick=()=>{dmPv='B';pvB.classList.add('on');pvA.classList.remove('on');dmPrev()};
+function doPrintP(html,orient){let st=document.getElementById('pgst');if(!st){st=document.createElement('style');st.id='pgst';document.head.appendChild(st)}
+ st.textContent='@media print{@page{size:A4 '+orient+';margin:0}}';const pa=document.getElementById('printArea');pa.innerHTML=html;pa.style.display='block';dmFit(pa);pa.style.display='';setTimeout(()=>window.print(),100)}
+document.getElementById('dmPrint').onclick=()=>{if(dmPv==='B')doPrintP(`<div class="dsheet">${[0,1,2,3].map(()=>dmCard('card')).join('')}</div>`,'portrait');else doPrintP(dmCard('poster'),'landscape')};
+document.getElementById('dmCopy').onclick=()=>{const t=(dmSoup?'POLÉVKA: '+dmSoup+'\n':'')+dmLines().map((l,i)=>(i+1)+'. '+(l.g?l.g+(/\d$/.test(l.g)?'g ':' '):'')+l.n+(l.p?' '+l.p+'  Kč':'')).join('\n');
+ navigator.clipboard.writeText(t).then(()=>{document.getElementById('dmMsg').textContent='Zkopírováno – vložte do administrace Meníčka.cz.'}).catch(()=>{prompt('Zkopírujte:',t)})};
+document.getElementById('dmReload').onclick=()=>{if(confirm('Přepsat zadané údaje tohoto dne údaji z jídelníčku?'))dmLoad(true)};
+dmDate.onchange=()=>dmLoad(false);
+document.getElementById('dmPrev').onclick=()=>{dmDate.value=addD(dmDate.value,-1);dmLoad(false)};document.getElementById('dmNext').onclick=()=>{dmDate.value=addD(dmDate.value,1);dmLoad(false)};
+
+/* ================= Našeptávač jídel ================= */
+const NSTOP=new Set(['s','se','a','na','v','ve','z','ze','po','od','do','k','ku','o','i','u','x','ks','1','2','3','pod','nad','bez','pro','plus']);
+const NORM_MEMO=new Map();
+function NORM(n){const k0=String(n||'');let r=NORM_MEMO.get(k0);if(r===undefined){r=NORM0(k0);NORM_MEMO.set(k0,r)}return r}
+function NORM0(n){
+ const U=s=>new RegExp(s,'gu'),B='(?<![\\p{L}])',W='[\\p{L}]*';
+ let l=String(n||'').toLowerCase().replace(/[¼½¾]/g,' ');
+ l=l.replace(/[\d\s.\-–—]*(kč)?\s*$/u,m=>/\d/.test(m)?'':m);
+ l=l.replace(/\b\d+\s*(x|ks)?\s+(?=vejc)/g,'');
+ const ab=[['vepř\\.','vepřový'],['brambor\\.','brambor'],['bram\\.?','brambor'],['bra\\s?mbor\\w*','brambor'],['bramb\\.?','brambor'],['br\\.','brambor'],['kuř\\.','kuřecí'],['hověz\\.','hovězí'],['smaž\\.','smažený'],['uzen\\.','uzený'],['mlet\\.','mletý'],['červe\\.','červený'],['šťouch\\.?','šťouchaný'],['šťoch\\.?','šťouchaný'],['kopr\\.','koprová']];
+ for(const[a,b]of ab)l=l.replace(U(B+a+'(?![\\p{L}])'),b);
+ l=l.replace(/(?<![\p{L}])smažen\p{L}*\s*/gu,'').replace(/(?<![\p{L}])mas(?:o|a|em|u)(?![\p{L}])/gu,''); // „maso“ v jakémkoli tvaru nerozlišujeme // „smažený řízek“ = „řízek“
+ const syn=[[/moz+arel+\w*/gu,'mozzarella'],[/jitnic/gu,'jitrnic'],[/preit/gu,'prejt'],[/kačen\w*|kachn\w*/gu,'kachna'],[/šopask\w*/gu,'šopský'],[/holansk\w*/gu,'holandsk'],[/\bnoc carne/gu,'con carne'],[/stroganov\b/gu,'stroganoff'],[/\bprso\b/gu,'prsa'],[/rýží/gu,'rýže'],[/zapečen\w*/gu,'zapékan'],[/těstovin\w*|těstovi\./gu,'těstoviny'],[/žampión\w*|žampion\w*/gu,'žampión'],[/česnekovo?-/gu,'česnekov '],[/kuře\b/gu,'kuřecí'],[/\bkuřec\w*/gu,'kuřecí'],[/šťouchan\w*/gu,'šťouchaný'],[/\bkole\b/gu,'koleno'],[/\bsalám\w*/gu,'slm'],[/hovězí\s+(?=svíčkov)/gu,''],[/salát\s+coleslaw|coleslaw\s+salát/gu,'coleslaw'],[/kynut\p{L}*/gu,''],[/jasmínov\p{L}*\s*/gu,''],[/ražničí/gu,'ražniči'],[/,\s*tatark\p{L}*/gu,''],[/athénsk\p{L}*\s+zeleninov\p{L}*/gu,'athénský'],[/dukátov\p{L}*\s*/gu,''],[/(řeck\p{L}*\s+salát)\s+s\s+gyros\p{L}*/gu,'$1'],[/slovensk\p{L}*\s+(?=hověz)/gu,''],[/(žemlovk\p{L}*\s+s\s+jabl\p{L}*)\s+a\s+tvaroh\p{L}*/gu,'$1'],[/špíz\p{L}*/gu,'ražniči'],[/\s+na\s+plechu/gu,''],[/zeleninov\p{L}*\s+(?=salát)/gu,''],[/kus-?kus\w*/gu,'kuskus']];
+ for(const[r,s]of syn)l=l.replace(r,s);
+ l=l.replace(U(B+'domácí'+W+'\\s*'),'').replace(U(B+'(houskov|kynut|karlovarsk)'+W+'\\s+(knedl)'),'$2').replace(U(B+'knedl'+W),'knedlík').replace(U(B+'chle'+W),'chléb');
+ const t=l.split(/[^\p{L}\p{N}]+/u).filter(x=>x&&!NSTOP.has(x)).map(x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').slice(0,4));
+ return[...new Set(t)].sort().join(' ')}
+
+const kq=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const SUGN='maestro_dm_names',SUGS='maestro_dm_soups';
+const lsj=(k,def)=>{try{return JSON.parse(localStorage.getItem(k)||'')||def}catch(e){return def}};
+let SUGIDX={dish:null,soup:null};
+function sugBuild(){const now=Date.now(),D=new Map(),S=new Map();
+ const addD=(n,g,p,date)=>{n=String(n||'').trim();if(n.length<3)return;const k=NORM(n);if(!k)return;let r=D.get(k);if(!r){r={k,v:{},c:0,c3:0,last:'',g:'',p:''};D.set(k,r)}
+  r.v[n]=(r.v[n]||0)+1;r.c++;if(date&&(now-new Date(date))/315576e5<=3)r.c3++;if(date&&date>=r.last){r.last=date;if(g)r.g=g;if(p)r.p=p}};
+ const addS=n=>{n=String(n||'').trim();if(n.length<3)return;const k=kq(n);let r=S.get(k);if(!r){r={k,v:{},c:0};S.set(k,r)}r.v[n]=(r.v[n]||0)+1;r.c++};
+ const days=[...HIST];for(const ym in saved)days.push(...saved[ym]);
+ for(const d of days){if(d.closed)continue;if(d.soup)addS(typeof d.soup=='string'?d.soup:d.soup.n);for(const i of d.items||[])addD(i.n,i.g,i.p,d.date)}
+ for(const date in DM){const e=DM[date];if(e.soup)addS(e.soup);for(const r of e.rows||[])addD(r.n,r.g,r.p,date)}
+ for(const a of (lsj('maestro_dishes',{}).add||[]))addD(a.n);for(const a of lsj(SUGN,[]))addD(a.n,a.g,a.p,'2000-01-01');for(const n of lsj(SUGS,[]))addS(n);
+ const fin=m=>[...m.values()].map(r=>({...r,n:Object.entries(r.v).sort((a,b)=>b[1]-a[1])[0][0]}));
+ SUGIDX={dish:fin(D),soup:fin(S)}}
+let sugEl=null,sugItems=[],sugIdx=-1,sugInp=null;
+function sugHide(){if(sugEl)sugEl.style.display='none';sugIdx=-1;sugItems=[]}
+function sugShow(inp,kind){sugInp=inp;if(!SUGIDX.dish)sugBuild();const q=kq(inp.value);if(q.length<2){sugHide();return}
+ const ws=q.split(' '),isD=kind=='dish',list=isD?SUGIDX.dish:SUGIDX.soup;
+ sugItems=list.filter(r=>{const kk=isD?r.k:kq(r.n);const nk=kq(r.n);return ws.every(w=>nk.includes(w))}).map(r=>({r,st:kq(r.n).startsWith(q)?1:0})).sort((a,b)=>b.st-a.st||(b.r.c3||0)-(a.r.c3||0)||b.r.c-a.r.c).slice(0,8);
+ if(!sugItems.length||(sugItems.length==1&&kq(sugItems[0].r.n)==q)){sugHide();return}
+ if(!sugEl){sugEl=document.createElement('div');sugEl.id='dmSug';document.body.appendChild(sugEl);
+  sugEl.addEventListener('mousedown',e=>{const it=e.target.closest('[data-i]');if(it){e.preventDefault();sugPick(+it.dataset.i)}})}
+ sugEl.innerHTML=sugItems.map((x,i)=>`<div data-i="${i}">${esc(x.r.n)}<small>${x.r.c}×${x.r.last&&x.r.last>'2001'?' · '+x.r.last:''}</small></div>`).join('');
+ const b=inp.getBoundingClientRect();sugEl.style.left=b.left+'px';sugEl.style.top=(b.bottom+2)+'px';sugEl.style.minWidth=Math.max(320,b.width)+'px';sugEl.style.display='block';sugIdx=-1}
+function sugMark(){[...sugEl.children].forEach((c,i)=>c.classList.toggle('on',i==sugIdx))}
+function sugPick(i){const x=sugItems[i];if(!x||!sugInp)return;const inp=sugInp;inp.value=x.r.n;inp.dataset.picked='1';inp.dispatchEvent(new Event('input',{bubbles:true}));
+ if(inp.dataset.k=='n'){const row=inp.closest('.dmr');for(const [k,val] of [['g',x.r.g],['p',x.r.p]]){const f=row&&row.querySelector('input[data-k="'+k+'"]');if(f&&!f.value&&val){f.value=val;f.dispatchEvent(new Event('input',{bubbles:true}))}}}
+ sugHide()}
+function sugTarget(t){return t&&t.tagName=='INPUT'&&(t.id=='dmS'?'soup':(t.dataset&&t.dataset.k=='n'?'dish':null))}
+document.addEventListener('input',e=>{const k=sugTarget(e.target);if(k&&e.isTrusted){e.target.dataset.picked='';sugShow(e.target,k)}});
+document.addEventListener('keydown',e=>{if(!sugEl||sugEl.style.display=='none'||e.target!==sugInp)return;
+ if(e.key=='ArrowDown'){e.preventDefault();sugIdx=Math.min(sugItems.length-1,sugIdx+1);sugMark()}
+ else if(e.key=='ArrowUp'){e.preventDefault();sugIdx=Math.max(0,sugIdx-1);sugMark()}
+ else if((e.key=='Enter'||e.key=='Tab')&&sugIdx>=0){e.preventDefault();sugPick(sugIdx)}
+ else if(e.key=='Escape')sugHide()});
+document.addEventListener('focusout',e=>{const k=sugTarget(e.target);if(!k)return;setTimeout(()=>sugHide(),120);sugSaveNew(e.target,k)});
+function sugSaveNew(inp,kind){const v=inp.value.trim().replace(/\s+/g,' ');if(v.length<4)return;if(!SUGIDX.dish)sugBuild();
+ if(kind=='soup'){if(SUGIDX.soup.some(r=>r.k==kq(v)))return;const L=lsj(SUGS,[]);L.push(v);localStorage.setItem(SUGS,JSON.stringify(L));sugBuild();document.getElementById('dmMsg').textContent='Nová polévka uložena: '+v;return}
+ if(SUGIDX.dish.some(r=>r.k==NORM(v)))return;
+ const row=inp.closest('.dmr'),g=row&&row.querySelector('input[data-k="g"]'),p=row&&row.querySelector('input[data-k="p"]');
+ const L=lsj(SUGN,[]);L.push({n:v,g:g?g.value:'',p:p?p.value:''});localStorage.setItem(SUGN,JSON.stringify(L));
+ const DS=lsj('maestro_dishes',{del:{},edit:{},add:[],ovr:{}});DS.add=DS.add||[];if(!DS.add.some(a=>a.n===v)){DS.add.push({n:v});localStorage.setItem('maestro_dishes',JSON.stringify(DS))}
+ sugBuild();document.getElementById('dmMsg').textContent='Nové jídlo uloženo do seznamu jídel: '+v}
+window.addEventListener('scroll',sugHide,true);
+dmDate.value=iso(new Date());dmDesBtns();dmLoad(false);
+function doPrint(html){document.getElementById('printArea').innerHTML=html;setTimeout(()=>window.print(),100)}
+</script>
+</body>
+</html>
