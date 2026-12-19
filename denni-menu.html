@@ -124,6 +124,7 @@ dmDate.onchange=()=>dmLoad(false);
 async function dmSaveFile(){const b=document.getElementById('dmSave'),d=window.MAESTRO_DIR&&window.MAESTRO_DIR(),date=dmDate.value;
  const flash=(t,bad)=>{b.textContent=t;b.style.background=bad?'#fde0e0':'#dff3df';setTimeout(()=>{b.textContent='💾 Uložit denní menu';b.style.background=''},3500)};
  if(!date)return;
+ try{document.querySelectorAll('#dmS,.dmr input[data-k="n"]').forEach(el=>{const k=sugTarget(el);if(k)sugSaveNew(el,k)})}catch(_){} // nová jídla/polévky z menu se při uložení zapíšou do seznamu jídel
  if(!d){alert('Ukládání do složky funguje jen když program otevřete přes localhost (např. http://localhost:8770/denni-menu.html) a máte vybranou složku s daty.');return}
  try{const ym=date.slice(0,7),dir=await(await d.getDirectoryHandle('denni-menu',{create:true})).getDirectoryHandle(ym,{create:true});
   const fh=await dir.getFileHandle(date+'.json',{create:true}),w=await fh.createWritable();
@@ -194,7 +195,7 @@ function sugSaveNew(inp,kind){const v=inp.value.trim().replace(/\s+/g,' ');if(v.
  if(SUGIDX.dish.some(r=>r.k==NORM(v)))return;
  const row=inp.closest('.dmr'),g=row&&row.querySelector('input[data-k="g"]'),p=row&&row.querySelector('input[data-k="p"]');
  const L=lsj(SUGN,[]);L.push({n:v,g:g?g.value:'',p:p?p.value:''});localStorage.setItem(SUGN,JSON.stringify(L));
- const DS=lsj('maestro_dishes',{del:{},edit:{},add:[],ovr:{}});DS.add=DS.add||[];if(!DS.add.some(a=>a.n===v)){DS.add.push({n:v});localStorage.setItem('maestro_dishes',JSON.stringify(DS))}
+ const DS=lsj('maestro_dishes',{del:{},edit:{},add:[],ovr:{}});DS.add=DS.add||[];if(!DS.add.some(a=>a.n===v)){DS.add.push({n:v,nogen:1});localStorage.setItem('maestro_dishes',JSON.stringify(DS))}
  sugBuild();document.getElementById('dmMsg').textContent='Nové jídlo uloženo do seznamu jídel: '+v}
 window.addEventListener('scroll',sugHide,true);
 dmDate.value=iso(new Date());dmDesBtns();dmLoad(false);
