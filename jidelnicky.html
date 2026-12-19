@@ -457,7 +457,8 @@ const COMPOS=[ // [vzor názvu, jídlo, hlavní suroviny, vedlejší suroviny, k
 const composOf=n=>COMPOS.find(c=>c[0].test(n||''))||null;
 /* STEJNÉ JÍDLO PODLE SLOŽENÍ: dvě jídla se stejným složením (např. kuřecí nudličky na kari / na česneku) ne v sousedních dnech (±SLOZ_GAP-1 dní) */
 const SLOZ_GAP=3;
-const slozTitle=n=>{const c=composOf(n);return c?c[1]:null};
+const SLOZ_SKUP=/[\/(]|různé|Zeleninový|Salát|Uzené maso|Vepřový plátek|Závitek|Vepřové na omáčce|Vepřové s mrkví|Kuřecí pokrmy/; // souhrnné skupiny (víc různých jídel) se tímto pravidlem nehlídají – jen konkrétní jídlo
+const slozTitle=n=>{const c=composOf(n);return c&&!SLOZ_SKUP.test(c[1])?c[1]:null};
 function slozNear(day,exclude,t){if(!t)return false;for(let k=-(SLOZ_GAP-1);k<=SLOZ_GAP-1;k++){const s=addD(day.date,k),d=k==0?day:(curMap()[s]||KNOWN[s]);if(!d||d.closed)continue;
   if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&slozTitle(i.n)===t))return true}return false}
 /* PODROBNÉ SLOŽENÍ A POSTUP (podle receptů z českých kuchařek a webů; orientační, množství pro cca 4 porce) – zobrazí se druhým kliknutím na složení */
