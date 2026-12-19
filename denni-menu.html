@@ -72,7 +72,7 @@ main{max-width:none;margin:0 auto;padding:14px 20px 60px}
 <main><div id="view4">
   <div class="dmgrid"><div class="card"><b>Denní menu (dveře, stoly, Meníčka.cz)</b>
   <p>Vyberte den. Polévka a jídla A, B, C se načtou z jídelníčku, D, E a další doplňte ručně.</p>
-  <div class="dm-bar"><button id="dmPrev">◀</button><input type="date" id="dmDate"><button id="dmNext">▶</button><button id="dmReload">↺ Načíst z jídelníčku</button></div>
+  <div class="dm-bar"><button id="dmPrev">◀</button><input type="date" id="dmDate"><button id="dmNext">▶</button><button id="dmReload">↺ Načíst z jídelníčku</button><button id="dmSave" title="Uloží denní menu tohoto dne do složky data\denni-menu (Ctrl+S)" style="margin-left:auto">💾 Uložit denní menu</button></div>
   <div id="dmForm"></div>
   <div class="dm-bar" style="margin-top:12px"><b style="align-self:center">Vzhled:</b><span id="dmDes"></span></div>
     <div class="dm-bar"><button class="pri" id="dmCopy">📋 Zkopírovat text (Meníčka.cz)</button></div><div id="dmMsg" class="mu"></div></div>
@@ -121,6 +121,17 @@ document.getElementById('dmCopy').onclick=()=>{const t=(dmSoup?'POLÉVKA: '+dmSo
  navigator.clipboard.writeText(t).then(()=>{document.getElementById('dmMsg').textContent='Zkopírováno – vložte do administrace Meníčka.cz.'}).catch(()=>{prompt('Zkopírujte:',t)})};
 document.getElementById('dmReload').onclick=()=>{if(confirm('Přepsat zadané údaje tohoto dne údaji z jídelníčku?'))dmLoad(true)};
 dmDate.onchange=()=>dmLoad(false);
+async function dmSaveFile(){const b=document.getElementById('dmSave'),d=window.MAESTRO_DIR&&window.MAESTRO_DIR(),date=dmDate.value;
+ const flash=(t,bad)=>{b.textContent=t;b.style.background=bad?'#fde0e0':'#dff3df';setTimeout(()=>{b.textContent='💾 Uložit denní menu';b.style.background=''},3500)};
+ if(!date)return;
+ if(!d){alert('Ukládání do složky funguje jen když program otevřete přes localhost (např. http://localhost:8770/denni-menu.html) a máte vybranou složku s daty.');return}
+ try{const ym=date.slice(0,7),dir=await(await d.getDirectoryHandle('denni-menu',{create:true})).getDirectoryHandle(ym,{create:true});
+  const fh=await dir.getFileHandle(date+'.json',{create:true}),w=await fh.createWritable();
+  await w.write(JSON.stringify({datum:date,polevka:dmSoup,jidla:dmRows.filter(r=>r&&(r.n||r.p)),ulozeno:new Date().toISOString()},null,1));await w.close();
+  DM[date]={soup:dmSoup,rows:dmRows};localStorage.setItem(DMK,JSON.stringify(DM));
+  flash('✔ Uloženo: data\\denni-menu\\'+ym+'\\'+date+'.json')}catch(e){flash('⚠ Nepodařilo se uložit: '+e.message,true)}}
+document.getElementById('dmSave').onclick=dmSaveFile;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();dmSaveFile()}});
 document.getElementById('dmPrev').onclick=()=>{dmDate.value=addD(dmDate.value,-1);dmLoad(false)};document.getElementById('dmNext').onclick=()=>{dmDate.value=addD(dmDate.value,1);dmLoad(false)};
 
 /* ================= Našeptávač jídel ================= */

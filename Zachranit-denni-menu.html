@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Záchrana denních menu</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 16px}button{font-size:16px;padding:10px 16px;margin:8px 0}pre{background:#f4f4f4;padding:10px;white-space:pre-wrap}</style></head>
+<body>
+<h2>Záchrana starších denních menu</h2>
+<p>Tuto stránku otevřete <b>stejným způsobem, jakým jste dřív otevíral program</b> (dvojklikem na soubor z disku, adresa začíná <code>file:///</code>), ne přes <code>localhost</code>. Stránka jen přečte denní menu uložená v prohlížeči a nabídne je ke stažení. Nic nemění ani nemaže.</p>
+<div id="o"></div>
+<script>
+const o=document.getElementById('o');
+let raw=null;try{raw=localStorage.getItem('maestro_daily')}catch(e){}
+if(location.protocol!=='file:')o.innerHTML='<p style="color:#b00"><b>Pozor:</b> stránka je otevřená přes '+location.protocol+' – tady se starší menu nenajdou. Otevřete ji dvojklikem ze složky (file:///).</p>';
+let dm={};try{dm=JSON.parse(raw||'{}')}catch(e){}
+const days=Object.keys(dm).sort();
+if(!days.length)o.innerHTML+='<p><b>V tomto prohlížeči nejsou uložená žádná denní menu</b> (nebo jsou v jiném prohlížeči či pod jinou adresou).</p>';
+else{o.innerHTML+='<p>Nalezeno <b>'+days.length+'</b> dnů, od '+days[0]+' do '+days[days.length-1]+'.</p><button id="b">⬇ Stáhnout soubor denni-menu-zaloha.json</button><pre>'+days.slice(-15).map(d=>d+': '+(dm[d].soup||'')+' | '+(dm[d].rows||[]).map(r=>r.n).filter(Boolean).join('; ')).join('\n')+(days.length>15?'\n… (zobrazeno posledních 15)':'')+'</pre>';
+ document.getElementById('b').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dm,null,1)],{type:'application/json'}));a.download='denni-menu-zaloha.json';a.click()}}
+</script></body></html>

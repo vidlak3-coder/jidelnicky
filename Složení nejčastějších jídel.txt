@@ -1,0 +1,143 @@
+SLOŽENÍ NEJČASTĚJŠÍCH JÍDEL (podle receptů na internetu)
+Zjištěno 19. 12. 2026. Pořadí podle počtu výskytů v jídelníčcích za poslední 3 roky (stejná jídla s různou přílohou se sčítají).
+
+Program si pamatuje CELÉ složení jídel (hlavní i vedlejší suroviny), využije se např. pro alergeny.
+Pravidla „stejná surovina v jednom dni“ ale hlídají JEN hlavní suroviny (např. zelí v segedínském guláši a zelná polévka;
+smažený sýr a smažený hermelín). Vedlejší suroviny (šunka a sýr v kuřecí kapse, sýr v holandském řízku) pravidla neřeší.
+
+ 1. KUŘECÍ KAPSA (56×)
+    kuřecí prsa nařezaná na „kapsu“, plnění šunka + sýr (hermelín, niva, čedar, eidam), někdy špenát.
+    Hlavní surovina: kuřecí prsa. Šunka a sýr jsou vedlejší (pravidla je neřeší).
+ 2. KUŘECÍ ŘÍZEK (52×, i „smažený kuřecí řízek“)
+    kuřecí prsa, trojobal (mouka, vejce, strouhanka), olej.
+ 3. HOVĚZÍ GULÁŠ (41×)
+    hovězí (kližka, plec, krk), hodně cibule (cca polovina hmotnosti masa), sladká paprika, kmín, majoránka, česnek, někdy chléb/mouka na zahuštění.
+ 4. SVÍČKOVÁ NA SMETANĚ (36×)
+    hovězí svíčková, kořenová zelenina (mrkev, petržel, celer, cibule), smetana, nálev (ocet, cukr), koření; podává se s knedlíkem.
+ 5. HOLANDSKÝ ŘÍZEK (35×)
+    MLETÉ vepřové (plec + bůček), tvrdý sýr (gouda, eidam), mléko, petržel, trojobal (mouka, vejce, strouhanka).
+    Sýr je v něm jen v malém množství (zhruba 5 %) – vedlejší surovina.
+ 6. VEPŘOVÝ ŘÍZEK (33×, i „smažený vepřový řízek“)
+    vepřová kýta nebo krkovice, trojobal (mouka, vejce, strouhanka), sádlo / olej.
+ 7. SEGEDÍNSKÝ GULÁŠ (31×)
+    vepřová plec nebo krkovice, kysané zelí, cibule, sladká paprika, kmín, smetana (kysaná nebo sladká).
+    Hlavní surovina: vepřové maso a kysané zelí (zelí v názvu není, program to ví).
+ 8. SMAŽENÝ SÝR (30×; s hermelínem 25×, s goudou 23×)
+    eidam (nebo hermelín, goudu), trojobal (mouka, vejce, strouhanka), olej.
+    Program počítá všechny smažené sýry (sýr, hermelín, gouda, mozzarella, eidam…) jako jednu skupinu.
+ 9. PEČENÉ KUŘE (30×)
+    celé kuře, sůl, kmín, paprika, majoránka, česnek, někdy máslo s bylinkami.
+10. SMAŽENÝ KVĚTÁK (28×)
+    květák (předvařený), trojobal (mouka, vejce, strouhanka), olej; podává se s tatarskou omáčkou.
+    (Na dalším místě je VEPŘO-KNEDLO-ZELO (26×): pečené vepřové, knedlík, kysané zelí.)
+
+ZDROJE (recepty a články)
+- Kuřecí kapsa: tn.nova.cz (Recepty slavných hospod – plněná kuřecí kapsa), fresh.iprima.cz (kuřecí kapsa šunka, niva, čedar), rohlik.cz/chef/76-cordon-bleu
+- Svíčková: cooklikeczechs.com/svickova-na-smetane, rohlik.cz/tema/jak-na-svickovou-na-smetane, skrblik.cz/navod/jak-uvarit-svickovou
+- Hovězí guláš: skrblik.cz/navod/jak-uvarit-gulas, rohlik.cz/chef/25162, forbes.cz (guláš)
+- Segedínský guláš: cooklikeczechs.com/segedinsky-gulas-szegedin-goulash, forbes.cz (perfektní segedínský guláš), rohlik.cz/tema/pravy-segedinsky-gulas-recept
+- Holandský řízek: blesk.cz/clanek/746843, novinky.cz (oblíbený trojobal), cooklikeczechs.com/holandsky-rizek-czech-dutch-schnitzel
+- Smažený sýr: rohlik.cz/chef/24397, energozrouti.cz, cs.wikipedia.org Smažený sýr
+- Pečené kuře: skrblik.cz (8 rad jak upéct kuře), denik.cz (kuře na bramboráku), fresh.iprima.cz (kuře s bylinkami)
+- Smažený květák: vareni.cz/recepty/smazeny-kvetak-v-trojobalu, cooklikeczechs.com (pan-fried cauliflower)
+- Vepřo-knedlo-zelo: rohlik.cz/chef/457-vepro-knedlo-zelo, cooklikeczechs.com, wikipedia
+- Vepřový řízek: austria.info/cs/recepty/vidensky-rizek, cooklikeczechs.com (czech-rizek), novinky.cz (trojobal)
+
+
+DALŠÍCH 10 NEJČASTĚJŠÍCH JÍDEL ZA POSLEDNÍ ROK (doplněno 19. 12. 2026)
+Hlavní = hlavní surovina (hlídají ji pravidla), vedlejší = jen informace (např. pro alergeny).
+11. KUŘECÍ NUDLIČKY NA KARI – hlavní: kuřecí maso, smetana; vedlejší: kari koření, cibule, česnek, sójová omáčka
+12. KUŘECÍ NUDLIČKY NA ČESNEKU – hlavní: kuřecí maso, česnek; vedlejší: cibule, smetana nebo vývar
+13. VEPŘOVÁ SMĚS – hlavní: vepřové maso, paprika, cibule; vedlejší: žampiony, česnek, rajčata, smetana
+14. VEPŘOVÉ VÝPEČKY – hlavní: pečené vepřové (plec/bůček), cibule; vedlejší: kmín, česnek, sádlo
+15. ZAPÉKANÉ TĚSTOVINY S UZENÝM MASEM – hlavní: těstoviny, uzené maso; vedlejší: smetana, vejce, cibule, sýr
+16. KOPROVÁ OMÁČKA – hlavní: kopr, smetana/mléko, vejce; vedlejší: máslo, mouka, vývar, ocet, cukr
+17. ČOČKA NA KYSELO – hlavní: čočka, cibule; vedlejší: ocet, sádlo/máslo, mouka, bobkový list
+18. KUŘECÍ PLÁTEK NA ŽAMPIÓNECH – hlavní: kuřecí prsa, žampiony; vedlejší: smetana, cibule, česnek, mouka
+19. MEXICKÉ FAZOLE – hlavní: fazole, maso; vedlejší: rajčata, kukuřice, cibule, česnek, chilli
+20. VEPŘOVÁ KRKOVIČKA – hlavní: vepřová krkovice; vedlejší: česnek, kmín, cibule, sádlo
+Zdroje: skrblik.cz, rohlik.cz (výpečky, krkovice, koprovka), denik.cz (zapečené těstoviny s uzeným masem, čočka na kyselo, vepřová plec), forbes.cz (čočka, koprovka, kuře Marsala se žampiony), cooklikeczechs.com (koprová omáčka), tn.nova.cz (chilli con carne), lf.upol.cz (kuřecí kari).
+U kuřecích nudliček na česneku, vepřové směsi a kuřecího kari jsem přesný český recept nenašel – složení je odvozeno z nejbližších receptů a z obvyklé praxe; můžete ho v případě potřeby upravit.
+
+DOPLNĚNÍ (kontrola v kuchařkách a receptových webech): u kuřecích nudliček na česneku, vepřové směsi a mexických fazolí jsem přesný český recept nenašel ani podruhé. Složení vychází z nejbližších receptů (krémové kuře na česneku s vývarem a smetanou, vepřové na paprice s cibulí a žampiony, chilli / fazole s mletým masem, rajčaty a kukuřicí). Chcete-li, napište přesně, jak je vaří u vás, a upravím to.
+
+
+
+DALŠÍCH 10 JÍDEL (2. dávka, doplněno 19. 12. 2026; další nejčastější za poslední rok)
+21. KUŘECÍ STEAK (i „na zelenině“) – hlavní: kuřecí maso; vedlejší: zelenina nebo omáčka, koření
+22. KUŘECÍ PLÁTEK (i „na slanině“) – hlavní: kuřecí prsa; vedlejší: slanina / sýr / koření, mouka
+23. SEKANÁ PEČENĚ – hlavní: mleté maso (vepřové + hovězí); vedlejší: rohlík, vejce, cibule, česnek, majoránka
+24. KUŘE NA PAPRICE – hlavní: kuře, paprika, cibule; vedlejší: smetana, mouka, rajčata
+25. PEČENÝ KARBANÁTEK – hlavní: mleté maso; vedlejší: rohlík/strouhanka, vejce, cibule, česnek, majoránka
+26. PLNĚNÝ PAPRIKOVÝ LUSK – hlavní: paprika, mleté maso, rýže; vedlejší: rajčatová omáčka, cibule, vejce
+27. ZAPÉKANÉ BRAMBORY S UZENÝM MASEM – hlavní: brambory, uzené maso; vedlejší: smetana, vejce
+28. ŠPAGETY S KUŘECÍM MASEM – hlavní: špagety, kuřecí maso; vedlejší: smetana, česnek, parmazán
+29. KOTLETA PO ŘEZNICKU – hlavní: vepřová kotleta; vedlejší: cibule, houby/paprika, koření
+30. VALTICKÉ KUŘE – hlavní: kuřecí prsa; vedlejší: šunka, sýr, smetana
+Zdroje: rohlik.cz (sekaná, plněné papriky, kuře na paprice), forbes.cz (sekaná, kuře na paprice, plněné papriky, karbanátky), cooky.cz (kuře na paprice, kotlety), skrblik.cz (francouzské brambory), lf.upol.cz (těstoviny s kuřecím masem).
+Přesný recept se nenašel u: kuřecího steaku, kuřecího plátku, kotlety po řeznicku, valtického kuřete a špaget s kuřecím masem – složení je odvozeno z podobných receptů nebo obvyklého postupu, v programu ho můžete přepsat.
+
+
+DALŠÍCH 10 JÍDEL (3. dávka, doplněno 19. 12. 2026; další nejčastější za poslední rok)
+31. KUŘECÍ JÁTRA NA SLANINĚ – hlavní: kuřecí játra; vedlejší: slanina, cibule, mouka, majoránka
+32. ZNOJEMSKÁ HOVĚZÍ PEČENĚ – hlavní: hovězí maso, nakládané okurky; vedlejší: cibule, špek, hořčice, mouka
+33. SMAŽENÉ RYBÍ FILÉ (a ZAPÉKANÉ RYBÍ FILÉ) – hlavní: rybí filé; vedlejší: trojobal / zelenina, vejce a sýr
+34. PLNĚNÉ BRAMBOROVÉ KNEDLÍKY S UZENÝM MASEM – hlavní: bramborové těsto, uzené maso; vedlejší: vejce, zelí nebo špenát
+35. HOVĚZÍ PLÁTEK NA HOŘČICI – hlavní: hovězí maso, hořčice; vedlejší: cibule, smetana
+36. ČEVABČIČI – hlavní: mleté maso (vepřové + hovězí); vedlejší: cibule, česnek, majoránka, paprika
+37. HUKVALDSKÝ VEPŘOVÝ PLÁTEK – hlavní: vepřové maso; vedlejší: odhad (sýr/šunka)
+38. BRAMBOROVÝ GULÁŠ S PÁRKEM – hlavní: brambory, párek, cibule; vedlejší: paprika, kmín, majoránka, česnek
+39. KUŘECÍ SMĚS PIKANT – hlavní: kuřecí maso, paprika; vedlejší: cibule, česnek, chilli, protlak
+40. KRŮTÍ ŘÍZEK (i smažený) – hlavní: krůtí prsa; vedlejší: trojobal
+Zdroje: forbes.cz, rohlik.cz (znojemská pečeně, francouzské brambory, kuřecí játra na cibulce), skrblik.cz (čevapčiči), cooklikeczechs.com (buřtguláš), cooky.cz (bramborový guláš), expats.cz (plněné knedlíky).
+Přesný recept se nenašel u: hukvaldského plátku (jen odhad), zapékaného a smaženého rybího filé, hovězího plátku na hořčici, kuřecí směsi pikant a krůtího řízku – složení je odvozeno z obvyklého postupu, můžete ho v programu přepsat.
+
+
+DALŠÍCH 20 JÍDEL (4. dávka, doplněno 19. 12. 2026; jen jídla, která program ještě neznal)
+Vepřové ražniči na plechu · Moravský vrabec · Halušky s uzeným masem · Kuře kung-pao · Kuřecí prsa v nivové omáčce · Vepřová kotleta na pepři · Vepřové na kapustě · Masové koule · Hrachová kaše · Vepřový plátek (různé úpravy) · Lasagne s mletým masem · Boloňské špagety · Kuřecí nudličky (na zelenině / smetaně) · Marinovaná žebírka · Kuře po staročesku · Vepřová kotleta (pečená / vinařská) · Vepřová játra · Jelitový a jitrnicový prejt · Kuřecí čína · Pečený bůček / koleno na zelí
+Zdroje: forbes.cz a rohlik.cz (kung-pao), rohlik.cz a catvusa.com (moravský vrabec), cooky.cz (vepřové na kapustě, kotlety), denik.cz (halušky, kuře na bramboráku), rohlik.cz a skrblik.cz (hrachová kaše).
+Přesný recept se našel u: kung-pao, moravského vrabce, vepřového na kapustě, hrachové kaše. U ostatních (nivová omáčka, kotleta na pepři, halušky s uzeným, kuře po staročesku, ražniči, žebírka, čína, prejt, plátky, kotlety, játra) je složení odvozeno z podobných receptů nebo obvyklého postupu a v receptu je to u řady jídel napsané. Můžete je v programu přepsat.
+
+
+5. DÁVKA (dalších 13 skupin pro zbylá jídla, 19. 12. 2026) – složení odvozeno z obvyklých postupů, ne z konkrétních receptů; upravte podle vaší kuchyně:
+- Ďábelská vepřová směs
+- Ovocné kynuté knedlíky
+- Buchtičky s krémem
+- Žemlovka s jablky
+- Šišky s mákem
+- Maso po cikánsku
+- Kuřecí stehna (úpravy)
+- Závitek (vepřový / kuřecí)
+- Maďarský guláš / perkelt
+- Vepřové na omáčce
+- Uzené maso
+- Hovězí pokrmy (různé)
+- Kuřecí pokrmy se smetanou/rýží
+- Vepřové s přílohou (různé)
+
+6. DÁVKA (dalších 10 skupin, 19. 12. 2026; odvozeno z obvyklých postupů):
+- Zbojnické hovězí maso se sýrem
+- Plněné žampiony mletým masem
+- Vepřová roláda
+- Koule z mletého masa
+- Hovězí španělský ptáček
+- Vepřové maso dušené (guláš, ragů, nudličky)
+- Vepřové s mrkví nebo houbami
+- Zapékané těstoviny / brambory / brokolice
+- Bramborové knedlíky plněné (mleté maso / mák)
+- Kuřecí křídla / kuře tabasco
+
+7. DÁVKA (13 skupin, nejčastější nová jídla za posledních 4 roky; odvozeno z obvyklých postupů):
+- Krůtí maso na česneku
+- Hovězí stroganov
+- Hovězí hodslavská řezanka
+- Hovězí pečeně (burgundská / cikánská / námořnická)
+- Vepřové vnitřnosti (srdce, ledvinky)
+- Uzené koleno / moravské uzené
+- Kuřecí prsa (rajčata / slanina / kari / nugetky)
+- Chilli con carne
+- Vepřové speciality (irské, na kmíně, farmářská krkovička…)
+- Vepřové se zelenými fazolkami
+- Vepřový bůček se zelím / s kapustou
+- Salát s kuřecím masem
+- Zeleninový / těstovinový salát
