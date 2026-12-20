@@ -557,6 +557,7 @@ const slozTitle=n=>{const c=composOf(n);return c&&!SLOZ_SKUP.test(c[1])?slozRodi
 function slozNear(day,exclude,t){if(!t)return false;for(let k=-(SLOZ_GAP-1);k<=SLOZ_GAP-1;k++){const s=addD(day.date,k),d=k==0?day:(curMap()[s]||KNOWN[s]);if(!d||d.closed)continue;
   if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&slozTitle(i.n)===t))return true}return false}
 const SLOZ_MESIC_VYJIMKA=/Smažen/; // smažený sýr/květák mají vlastní měsíční limit (FAM)
+function slozDates(day,exclude,t,gap){const r=[];if(!t||!cur)return r;for(const d of cur.days){if(d.closed||d.date===day.date)continue;if(gap&&Math.abs((pd(d.date)-pd(day.date))/864e5)>=gap)continue;if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&slozTitle(i.n)===t))r.push(+d.date.slice(8)+'. '+(+d.date.slice(5,7))+'.')}return r} // data ostatních dnů se stejným jídlem
 function slozMonth(day,exclude,t){if(!t||SLOZ_MESIC_VYJIMKA.test(t)||!cur)return false; // úplně stejné jídlo (i jeho varianty) max. 1× za měsíc
   for(const d of cur.days){if(d.closed||d.date===day.date)continue;if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&slozTitle(i.n)===t))return true}return false}
 /* PODROBNÉ SLOŽENÍ A POSTUP (podle receptů z českých kuchařek a webů; orientační, množství pro cca 4 porce) – zobrazí se druhým kliknutím na složení */
@@ -686,6 +687,7 @@ const FAM=[[/smažen\S*\s+(?:uzen\S*\s+)?(?:sýr|hermelín|gouda|mozzarella|eida
 function famNear(day,exclude,re,gap){for(let k=-(gap-1);k<=gap-1;k++){if(k==0)continue;const s=addD(day.date,k),d=curMap()[s]||KNOWN[s];if(!d||d.closed)continue;if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&re.test(i.n)))return true}return false}
 const SOUP_PRIVL=/^(jarni|letni|zimni|podzimni|domaci|selska|ceska|vesnicka|rychla|husta|krasna|stara)$/;
 const soupStem=n=>{const w=String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z]+/).filter(Boolean);const k=w.find(x=>!SOUP_PRIVL.test(x))||w[0]||'';return k.slice(0,5)}; // první podstatné slovo: „Uzená“, „Uzená s kroupami“ i „Uzená s pohankou“ = stejná polévka (NORM0 řadí slova abecedně, proto se nepoužívá)
+function soupDates(day,stem){const r=[];if(!cur)return r;for(const d of cur.days){if(d.closed||d.date===day.date||isWE(d.date))continue;const n=d.soup&&(typeof d.soup=='string'?d.soup:d.soup.n);if(n&&soupStem(n)===stem)r.push(+d.date.slice(8)+'. '+(+d.date.slice(5,7))+'.')}return r} // data ostatních dnů se stejnou polévkou
 function soupsUsed(day){const u=new Set();if(!cur)return u;for(const d of cur.days){if(d.closed||d.date===day.date||isWE(d.date))continue;const n=d.soup&&(typeof d.soup=='string'?d.soup:d.soup.n);if(n)u.add(soupStem(n))}return u} // všední polévky se v měsíci neopakují
 function rizNear(day,exclude,kind){for(let k=-(RIZ_GAP-1);k<=RIZ_GAP-1;k++){if(k==0)continue;const s=addD(day.date,k),d=curMap()[s]||KNOWN[s];if(!d||d.closed)continue;
   if(d.items.some(i=>i!==exclude&&slotOf(i.g,i.n)=='hlavní'&&rizKind(i.n)===kind))return true}return false}
@@ -886,7 +888,7 @@ function check(day){const w=[];if(day.closed)return w;
  if(mains.some(i=>rizKind(i.n))&&rizAdj(day,mains.find(i=>rizKind(i.n))))w.push('řízek dřív než za týden po jiném řízku')
  for(const[re,mx,nm]of LIM){const m=mains.find(i=>re.test(i.n));if(m&&limCount(day,m,re)>=mx)w.push(nm+' víc než '+mx+'× za měsíc')}
  for(const[re,gp,nm]of FAM){const m=mains.find(i=>re.test(i.n));if(m&&famNear(day,m,re,gp))w.push(nm+' častěji než za '+gp+' dní')}
- {const sn=day.soup&&(typeof day.soup=='string'?day.soup:day.soup.n);if(sn){if(day.items.some(i=>clashSM(sn,i.n)))w.push('polévka a jídlo ze stejné suroviny');{const kc={};for(const i of day.items)if(slotOf(i.g,i.n)=='hlavní')for(const k of soupKeys(i.n))kc[k]=(kc[k]||0)+1;if(Object.values(kc).some(v=>v>1))w.push('dvě jídla ze stejné suroviny v jednom dni')}if(!isWE(day.date)&&soupsUsed(day).has(soupStem(sn)))w.push('polévka se v měsíci opakuje')}}
+ {const sn=day.soup&&(typeof day.soup=='string'?day.soup:day.soup.n);if(sn){if(day.items.some(i=>clashSM(sn,i.n)))w.push('polévka a jídlo ze stejné suroviny');{const kc={};for(const i of day.items)if(slotOf(i.g,i.n)=='hlavní')for(const k of soupKeys(i.n))kc[k]=(kc[k]||0)+1;if(Object.values(kc).some(v=>v>1))w.push('dvě jídla ze stejné suroviny v jednom dni')}if(!isWE(day.date)&&soupsUsed(day).has(soupStem(sn)))w.push('polévka se v měsíci opakuje – i dne '+soupDates(day,soupStem(sn)).join(', '))}}
  if(pd(day.date).getDay()==4&&!isWEorSV(day.date)&&day.items.length>=3&&!day.items.some(i=>slotOf(i.g,i.n)=='sladké'))w.push('ve čtvrtek chybí sladké jídlo')
  if(mains.length>=2&&!mains.some(i=>HAS_RB(i.n)))w.push('v dni chybí jídlo s bramborami nebo rýží');
  if(mains.filter(i=>FRIED.test(i.n)).length>1)w.push('2× smažené jídlo v jednom dni');
@@ -897,8 +899,8 @@ function check(day){const w=[];if(day.closed)return w;
  if(mains.some(i=>hasKned(i.n))&&knedNear(day,null))w.push('knedlík dřív než za '+KNED_GAP+' dny')
  for(const kd of ['te','ch']){const m=mains.find(i=>sideKind(i.n)===kd);if(m&&sideNear(day,m,kd))w.push(SIDE_NM[kd]+' dřív než za '+SIDE_GAP[kd]+' dny')};
  for(const i of mains)if(coreNear(day,i,CORE(i.n),7)){w.push('„'+i.n.slice(0,30)+'“ se opakuje do týdne');break}
- for(const i of mains)if(slozMonth(day,i,slozTitle(i.n))){w.push('stejné jídlo víckrát než jednou za měsíc: „'+i.n.slice(0,30)+'“');break}
- for(const i of mains)if(slozNear(day,i,slozTitle(i.n))){w.push('stejné jídlo (složení) v sousedních dnech: „'+i.n.slice(0,30)+'“');break}
+ for(const i of mains)if(slozMonth(day,i,slozTitle(i.n))){w.push('stejné jídlo víckrát než jednou za měsíc: „'+i.n.slice(0,30)+'“ – i dne '+slozDates(day,i,slozTitle(i.n),0).join(', '));break}
+ for(const i of mains)if(slozNear(day,i,slozTitle(i.n))){w.push('stejné jídlo (složení) v sousedních dnech: „'+i.n.slice(0,30)+'“ – i dne '+slozDates(day,i,slozTitle(i.n),SLOZ_GAP).join(', '));break}
  for(const i of mains)if(weekHasCore(day,i,CORE(i.n))){w.push('„'+i.n.slice(0,30)+'“ už je v tomto týdnu');break}
  if(isWE(day.date)&&mains.some(i=>NOHW.test(i.n))){const x=mains.find(i=>NOHW.test(i.n));w.push('„'+x.n.slice(0,30)+'“ se o víkendu nedává')}
  if(isWE(day.date)){const x=mains.find(i=>WD_ONLY.test(i.n));if(x)w.push('„'+x.n.slice(0,30)+'“ se dává jen ve všední den')}else{const x=mains.find(i=>WE_ONLY.test(i.n));if(x)w.push('„'+x.n.slice(0,30)+'“ se dává jen o víkendu')}
@@ -910,11 +912,34 @@ function check(day){const w=[];if(day.closed)return w;
 /* ================= vykreslení ================= */
 function dayLabel(d){const dt=pd(d.date);return DN[dt.getDay()]+' '+dt.getDate()+'. '+(dt.getMonth()+1)+'. '+dt.getFullYear()}
 function render(){renderMain();clearTimeout(window.__pvT);window.__pvT=setTimeout(nPreview,150)}
+const MEAT_COL={kuřecí:'#EF9F27',krůtí:'#F0997B',vepřové:'#D4537E',hovězí:'#E24B4A',mleté:'#993C1D',ryba:'#378ADD',bezmasé:'#639922'};
+function monthStrip(){ // pruh s přehledem měsíce nad dny: varování, počty masa, nejdelší série kuřecího
+ const days=cur.days.filter(d=>!d.closed);if(!days.length)return'';
+ const mains=d=>d.items.filter(i=>slotOf(i.g,i.n)=='hlavní');
+ let warn=0;days.forEach(d=>{warn+=check(d).length});
+ const has=(d,f)=>mains(d).some(i=>f(i.n));
+ const cnt=f=>days.filter(d=>has(d,f)).length;
+ let run=0,best=0;days.forEach(d=>{run=has(d,n=>meatOf(n)=='kuřecí')?run+1:0;best=Math.max(best,run)});
+ const wk={};days.forEach(d=>{if(has(d,n=>meatOf(n)=='hovězí')){const x=pd(d.date),m=addD(d.date,-((x.getDay()+6)%7));wk[m]=(wk[m]||0)+1}});
+ const hv=Object.values(wk).reduce((a,b)=>a+b,0),hvMax=Math.max(0,...Object.values(wk));
+ const kn=cnt(n=>hasKned(n)&&knedKind(n)=='kn');
+ const chip=(t,bad)=>`<span style="display:inline-block;padding:3px 9px;border-radius:6px;margin:0 6px 6px 0;font-size:13px;background:${bad?'#fff3cd':'#eef3ea'};color:${bad?'#7a5600':'#27500a'}">${t}</span>`;
+ const leg=Object.entries(MEAT_COL).map(([k,c])=>`<span style="white-space:nowrap;margin-right:10px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};margin-right:4px"></span>${k}</span>`).join('');
+ return '<div class="msg" style="background:#fff;border:1px solid #e3d6d0"><b>Přehled měsíce</b><div style="margin-top:6px">'
+  +chip(warn?('Varování: '+warn):'Varování: 0',warn>0)
+  +chip('Kuřecí: '+cnt(n=>meatOf(n)=='kuřecí')+' dní z '+days.length,false)
+  +chip('Nejdelší kuřecí série: '+best+(best==1?' den':best<5?' dny':' dní'),best>=6)
+  +chip('Vepřové: '+cnt(n=>meatOf(n)=='vepřové')+' dní z '+days.length,false)
+  +chip('Hovězí: '+hv+(hvMax>1?' (max '+hvMax+' týdně)':''),hvMax>1)
+  +chip('Mleté: '+cnt(n=>meatOf(n)=='mleté'),false)
+  +chip('Knedlíky: '+kn+' z '+KNED_MAX.kn,kn>KNED_MAX.kn)
+  +chip('Řízky: '+cnt(n=>rizKind(n)),false)
+  +'</div><div style="font-size:12px;color:#666">Barevný pruh vlevo u jídla = maso: '+leg+'</div></div>'}
 function renderMain(){
  const box=document.getElementById('days');
  if(!cur){box.innerHTML='<div class="card">Vyberte měsíc a klikněte na <b>Vygenerovat měsíc</b>.</div>';return}
  document.getElementById('note').innerHTML=(HIST.some(d=>d.date.startsWith(cur.ym))&&!cur.vid?'<div class="msg">Tento měsíc už v historii existuje (zobrazeno původní znění z Wordu). „Vygenerovat“ vytvoří novou variantu, původní zůstane v Historii.</div>':'')+
-  (FAVMSG.length?'<div class="msg" style="background:#fff3cd">⭐ Oblíbená jídla, která se nepodařilo vložit bez porušení pravidel: '+FAVMSG.map(esc).join(', ')+'</div>':'')+
+  (FAVMSG.length?'<div class="msg" style="background:#fff3cd">⭐ Oblíbená jídla, která se nepodařilo vložit bez porušení pravidel: '+FAVMSG.map(esc).join(', ')+'</div>':'')+monthStrip()+
   '<div class="msg">Tip: 🔒 zamkne řádek, aby ho „Vygenerovat“ nepřepsal. 🎲 vymění jen jedno jídlo. Text můžete psát i ručně – nabízí se jídla z historie.</div>';
  box.innerHTML='';
  cur.days.forEach((d,di)=>{
@@ -924,7 +949,7 @@ function renderMain(){
   if(!d.closed){
    rows.push(`<div class="row"><span class="tag">Polévka</span><input type="text" value="${esc(d.soup&&d.soup.n)}" data-di="${di}" data-f="soup"><span></span><button data-act="rs" data-di="${di}" title="Jiná polévka">🎲</button><button class="lk${d.soup&&d.soup.lock?' on':''}" data-act="ls" data-di="${di}" title="Zamknout">🔒</button></div>`);
    d.items.forEach((it,ii)=>{const lab=isWE(d.date)||ii<2?String.fromCharCode(65+ii)+'.':'C.';
-    rows.push(`<div class="row"><span class="tag">${lab} ${it.g||''}g</span><input type="text" value="${esc(it.n)}" data-di="${di}" data-ii="${ii}" data-f="n"><input class="p" type="number" value="${it.p??''}" data-di="${di}" data-ii="${ii}" data-f="p"><button data-act="r" data-di="${di}" data-ii="${ii}" title="Jiné jídlo">🎲</button><button class="lk${it.lock?' on':''}" data-act="l" data-di="${di}" data-ii="${ii}" title="Zamknout">🔒</button></div>`)});
+    rows.push(`<div class="row"><span class="tag">${lab} ${it.g||''}g</span><input type="text" value="${esc(it.n)}" data-di="${di}" data-ii="${ii}" data-f="n"${slotOf(it.g,it.n)=='hlavní'&&MEAT_COL[meatOf(it.n)]?` style="border-left:6px solid ${MEAT_COL[meatOf(it.n)]}"`:''}><input class="p" type="number" value="${it.p??''}" data-di="${di}" data-ii="${ii}" data-f="p"><button data-act="r" data-di="${di}" data-ii="${ii}" title="Jiné jídlo">🎲</button><button class="lk${it.lock?' on':''}" data-act="l" data-di="${di}" data-ii="${ii}" title="Zamknout">🔒</button></div>`)});
    check(d).forEach(w=>rows.push(`<div class="warn">⚠ ${esc(w)}</div>`))}
   else rows.push('<div class="row"><span class="tag" style="grid-column:1/-1;font-size:14px">Zavřeno</span></div>');
   el.innerHTML=`<div class="dh">${dayLabel(d)}${hol}<small>${d.closed?'':''}</small><label><input type="checkbox" data-act="cl" data-di="${di}" ${d.closed?'checked':''}> zavřeno</label></div><div class="dr">${rows.join('')}</div>`;
